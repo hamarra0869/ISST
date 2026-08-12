@@ -26,28 +26,36 @@
         }
 
         /* ==========================================
-           2. ARCHITECTURE & LAYOUT (Zéro Scroll)
+           2. ARCHITECTURE & VERROUILLAGE VIEWPORT
            ========================================== */
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Empêche le rebond élastique sur iOS */
+            position: fixed; /* Fixation absolue du viewport */
             font-family: var(--font-main);
             background-color: var(--color-bg);
             color: var(--color-text);
-            height: 100dvh; 
-            overflow: hidden;
+        }
+
+        /* Conteneur principal centré sur Desktop, plein écran sur Mobile */
+        .app-wrapper {
             display: flex;
             justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
         }
 
         .app-shell {
             width: 100%;
             max-width: 500px;
-            height: 100%;
+            height: 100%; /* Prend 100% de la hauteur disponible fixée */
             background: var(--color-surface);
             display: flex;
             flex-direction: column;
-            position: relative;
             box-shadow: 0 0 25px rgba(27, 73, 133, 0.1);
         }
 
@@ -55,11 +63,11 @@
         .header {
             background: var(--isst-blue);
             color: var(--color-surface);
-            padding: 1rem 1.5rem;
+            padding: 1rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-shrink: 0;
+            flex-shrink: 0; /* Le header ne rétrécit jamais */
             border-bottom: 4px solid var(--isst-yellow);
         }
         .header h1 { font-size: 1.15rem; font-weight: 800; }
@@ -69,74 +77,80 @@
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
-            display: none; /* Masqué sur l'écran d'accueil */
+            display: none; 
         }
 
-        /* ECRANS (Flex distribution parfaite) */
+        /* ==========================================
+           3. ZONE DE CONTENU (Scroll Interne Protégé)
+           ========================================== */
+        .screen-container {
+            flex: 1 1 auto; /* Prend l'espace restant */
+            min-height: 0; /* CRITIQUE : Empêche le flex d'exploser la hauteur */
+            overflow-y: auto; /* Scroll interne uniquement si l'écran est minuscule */
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
         .screen {
             flex: 1;
             display: none;
             flex-direction: column;
-            padding: 1.5rem;
-            justify-content: space-evenly; 
+            padding: max(1rem, 2vh) 1.25rem; /* Marges dynamiques */
+            justify-content: center;
+            gap: max(0.75rem, 1.5vh);
         }
         .screen.active { display: flex; animation: slideIn 0.3s ease; }
         
         @keyframes slideIn {
-            from { opacity: 0; transform: translateX(10px); }
+            from { opacity: 0; transform: translateX(8px); }
             to { opacity: 1; transform: translateX(0); }
         }
 
-        /* ÉCRAN 1 : ACCROCHE (Lead Magnet) */
-        .hero-section {
-            text-align: center;
-        }
+        /* COMPOSANTS UI */
+        .hero-section { text-align: center; }
         .icon-hero {
-            font-size: 4rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem; /* Légèrement réduit pour mobile */
+            margin-bottom: 0.5rem;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
         }
         .hero-title {
             color: var(--isst-blue);
-            font-size: 1.6rem;
+            font-size: 1.4rem;
             font-weight: 800;
             line-height: 1.2;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
         }
         .hero-subtitle {
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             color: var(--color-text-muted);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
         .legal-trust-badge {
             background: var(--color-bg);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
-            padding: 1rem;
+            padding: 0.85rem;
             text-align: left;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--color-text-muted);
             display: flex;
-            gap: 10px;
+            gap: 12px;
             align-items: center;
         }
-        .legal-trust-badge span {
-            font-size: 1.5rem;
-        }
 
-        /* FORMULAIRES */
         .label {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: var(--isst-blue);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
             display: block;
         }
         select {
             width: 100%;
             height: var(--cta-height);
             padding: 0 1rem;
-            font-size: 16px; 
+            font-size: 16px; /* 16px minimum = Anti Zoom iOS */
             border: 2px solid var(--color-border);
             border-radius: var(--radius-btn);
             background: var(--color-bg);
@@ -151,21 +165,21 @@
         }
         select:focus { border-color: var(--isst-blue); }
 
-        /* QUESTIONS */
+        /* CARTES DE QUESTIONS COMPRESSÉES */
         .q-card {
             background: var(--color-surface);
             border: 2px solid var(--color-border);
             border-radius: var(--radius-md);
-            padding: 1.15rem;
+            padding: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.75rem;
         }
         .q-text {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem; /* Ajusté pour éviter de prendre trop de lignes */
             color: var(--isst-blue);
-            line-height: 1.3;
+            line-height: 1.25;
         }
         .toggle-group {
             display: flex;
@@ -173,12 +187,12 @@
         }
         .btn-toggle {
             flex: 1;
-            height: 46px;
+            height: 44px; /* Suffisant en intra-carte */
             border: 2px solid var(--color-border);
             border-radius: var(--radius-btn);
             background: var(--color-bg);
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--color-text-muted);
             transition: all 0.2s;
         }
@@ -193,13 +207,35 @@
             color: var(--color-danger);
         }
 
-        /* THUMB ZONE & CTA */
+        /* VERDICT */
+        .verdict-box {
+            text-align: center;
+            background: var(--color-bg);
+            padding: 1.5rem 1rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--color-border);
+        }
+        .risk-amount {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-danger);
+            margin: 0.75rem 0;
+            padding: 0.75rem;
+            background: var(--color-surface);
+            border-radius: var(--radius-btn);
+            border: 2px dashed var(--color-danger);
+        }
+
+        /* ==========================================
+           4. THUMB ZONE (Footer Fixe & Indestructible)
+           ========================================== */
         .footer-cta {
-            padding: 1rem 1.5rem;
+            flex: 0 0 auto; /* Ne rétrécit pas, ne grandit pas */
+            padding: 1rem 1.25rem;
             background: var(--color-surface);
             border-top: 1px solid var(--color-border);
-            flex-shrink: 0;
             padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+            z-index: 100;
         }
         
         .btn-main {
@@ -207,7 +243,7 @@
             height: var(--cta-height);
             border: none;
             border-radius: var(--radius-btn);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 800;
             color: var(--isst-blue);
             background: var(--isst-yellow);
@@ -220,119 +256,106 @@
         .btn-main:active { transform: scale(0.97); }
         .btn-main:disabled { background: var(--color-border); color: white; box-shadow: none;}
         .btn-whatsapp { background: var(--isst-blue); color: var(--isst-yellow); }
-
-        /* VERDICT */
-        .verdict-box {
-            text-align: center;
-            background: var(--color-bg);
-            padding: 1.5rem;
-            border-radius: var(--radius-md);
-            border: 2px solid var(--color-border);
-        }
-        .risk-amount {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--color-danger);
-            margin: 1rem 0;
-            padding: 1rem;
-            background: var(--color-surface);
-            border-radius: var(--radius-btn);
-            border: 2px dashed var(--color-danger);
-        }
     </style>
 </head>
 <body>
 
-    <div class="app-shell">
-        <header class="header">
-            <h1>ISST EXPRESS</h1>
-            <span class="step-badge" id="step-badge">Profil</span>
-        </header>
-
-        <!-- ECRAN 0 : ACCROCHE LEAD MAGNET -->
-        <div class="screen active" id="screen-0">
-            <div class="hero-section">
-                <div class="icon-hero">🛡️</div>
-                <h2 class="hero-title">Un environnement de travail sûr et salubre commence avec nous.</h2>
-                <p class="hero-subtitle">Évaluez la conformité de votre structure en 30 secondes et découvrez vos risques légaux.</p>
-            </div>
+    <div class="app-wrapper">
+        <div class="app-shell">
             
-            <div class="legal-trust-badge">
-                <span>📋</span>
-                <div>
-                    <strong>Ivoire Santé Sécurité au Travail (ISST)</strong><br>
-                    Formations - Études - Avis et Assistance.<br>
-                    Expertise conforme à la législation ivoirienne.
+            <header class="header">
+                <h1>ISST EXPRESS</h1>
+                <span class="step-badge" id="step-badge">Profil</span>
+            </header>
+
+            <div class="screen-container">
+                <!-- ECRAN 0 : ACCROCHE LEAD MAGNET -->
+                <div class="screen active" id="screen-0">
+                    <div class="hero-section">
+                        <div class="icon-hero">🛡️</div>
+                        <h2 class="hero-title">Un environnement de travail sûr commence avec nous.</h2>
+                        <p class="hero-subtitle">Évaluez la conformité de votre structure en 30 secondes et découvrez vos risques légaux.</p>
+                    </div>
+                    
+                    <div class="legal-trust-badge">
+                        <span style="font-size: 1.5rem;">📋</span>
+                        <div>
+                            <strong>Ivoire Santé Sécurité (ISST)</strong><br>
+                            Formations, Études et Avis.<br>
+                            Expertise conforme à la législation.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ECRAN 1 : PROFILAGE -->
+                <div class="screen" id="screen-1">
+                    <div class="icon-hero">🏭</div>
+                    <div>
+                        <label class="label">Secteur d'activité :</label>
+                        <select id="sel-sector">
+                            <option value="BTP & Construction">BTP & Construction</option>
+                            <option value="Agro-industrie">Agro-industrie</option>
+                            <option value="Mines & Extraction">Mines & Extraction</option>
+                            <option value="Logistique & Transport">Logistique & Transport</option>
+                            <option value="Commerce & Services">Commerce & Services</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="label">Taille de l'entreprise :</label>
+                        <select id="sel-workforce">
+                            <option value="Moins de 10 salariés">Moins de 10 salariés</option>
+                            <option value="10 à 25 salariés">10 à 25 salariés</option>
+                            <option value="26 à 50 salariés">26 à 50 salariés</option>
+                            <option value="Plus de 50 salariés">Plus de 50 salariés</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ECRAN 2 : AUDIT FLASH COMPRESSÉ -->
+                <div class="screen" id="screen-2">
+                    <div class="q-card">
+                        <div class="q-text">1. Vos équipes sont-elles à jour de leurs visites médicales annuelles ?</div>
+                        <div class="toggle-group">
+                            <button class="btn-toggle" data-q="0" data-val="false">NON</button>
+                            <button class="btn-toggle" data-q="0" data-val="true">OUI</button>
+                        </div>
+                    </div>
+                    <div class="q-card">
+                        <div class="q-text">2. Avez-vous un document évaluant vos risques de moins d'un an ?</div>
+                        <div class="toggle-group">
+                            <button class="btn-toggle" data-q="1" data-val="false">NON</button>
+                            <button class="btn-toggle" data-q="1" data-val="true">OUI</button>
+                        </div>
+                    </div>
+                    <div class="q-card">
+                        <div class="q-text">3. Êtes-vous serein en cas d'inspection surprise du travail demain ?</div>
+                        <div class="toggle-group">
+                            <button class="btn-toggle" data-q="2" data-val="false">NON</button>
+                            <button class="btn-toggle" data-q="2" data-val="true">OUI</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ECRAN 3 : VERDICT -->
+                <div class="screen" id="screen-3">
+                    <div class="verdict-box">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">⚖️</div>
+                        <h2 style="font-size: 1.25rem; color: var(--isst-blue); margin-bottom: 0.25rem; font-weight: 800;">Bilan de Conformité</h2>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem; font-weight: 600;" id="verdict-context">-</p>
+                        
+                        <div class="risk-amount" id="risk-amount">-- FCFA</div>
+                        
+                        <p style="font-weight: 700; color: var(--color-text); margin-bottom: 0.25rem; font-size: 0.95rem;">Sanctions légales estimées.</p>
+                        <p style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.3;">ISST vous accompagne pour sécuriser vos opérations avec des solutions conformes à la réglementation locale.</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- ECRAN 1 : PROFILAGE -->
-        <div class="screen" id="screen-1">
-            <div class="icon-hero" style="font-size: 3rem;">🏭</div>
-            <div>
-                <label class="label">Secteur d'activité :</label>
-                <select id="sel-sector">
-                    <option value="BTP & Construction">BTP & Construction</option>
-                    <option value="Agro-industrie">Agro-industrie</option>
-                    <option value="Mines & Extraction">Mines & Extraction</option>
-                    <option value="Logistique & Transport">Logistique & Transport</option>
-                    <option value="Commerce & Services">Commerce & Services</option>
-                </select>
+            <!-- THUMB ZONE UNIVERSELLE (Ne bouge jamais) -->
+            <div class="footer-cta">
+                <button class="btn-main" id="btn-master">Évaluer mon entreprise</button>
             </div>
-            <div>
-                <label class="label">Taille de l'entreprise :</label>
-                <select id="sel-workforce">
-                    <option value="Moins de 10 salariés">Moins de 10 salariés</option>
-                    <option value="10 à 25 salariés">10 à 25 salariés</option>
-                    <option value="26 à 50 salariés">26 à 50 salariés</option>
-                    <option value="Plus de 50 salariés">Plus de 50 salariés</option>
-                </select>
-            </div>
-        </div>
 
-        <!-- ECRAN 2 : AUDIT FLASH -->
-        <div class="screen" id="screen-2">
-            <div class="q-card">
-                <div class="q-text">1. Les visites médicales de vos équipes sont-elles à jour pour cette année ?</div>
-                <div class="toggle-group">
-                    <button class="btn-toggle" data-q="0" data-val="false">NON</button>
-                    <button class="btn-toggle" data-q="0" data-val="true">OUI</button>
-                </div>
-            </div>
-            <div class="q-card">
-                <div class="q-text">2. Avez-vous un document évaluant vos risques (bruit, hygiène) de moins d'un an ?</div>
-                <div class="toggle-group">
-                    <button class="btn-toggle" data-q="1" data-val="false">NON</button>
-                    <button class="btn-toggle" data-q="1" data-val="true">OUI</button>
-                </div>
-            </div>
-            <div class="q-card">
-                <div class="q-text">3. Êtes-vous serein en cas d'inspection surprise du travail dès demain matin ?</div>
-                <div class="toggle-group">
-                    <button class="btn-toggle" data-q="2" data-val="false">NON</button>
-                    <button class="btn-toggle" data-q="2" data-val="true">OUI</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ECRAN 3 : VERDICT -->
-        <div class="screen" id="screen-3">
-            <div class="verdict-box">
-                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚖️</div>
-                <h2 style="font-size: 1.3rem; color: var(--isst-blue); margin-bottom: 0.5rem; font-weight: 800;">Bilan de Conformité</h2>
-                <p style="color: var(--color-text-muted); font-weight: 600;" id="verdict-context">-</p>
-                
-                <div class="risk-amount" id="risk-amount">-- FCFA</div>
-                
-                <p style="font-weight: 700; color: var(--color-text); margin-bottom: 0.5rem;">Sanctions légales estimées.</p>
-                <p style="font-size: 0.85rem; color: var(--color-text-muted);">ISST vous accompagne pour sécuriser vos opérations avec des solutions conformes à la réglementation locale.</p>
-            </div>
-        </div>
-
-        <!-- THUMB ZONE UNIVERSELLE -->
-        <div class="footer-cta">
-            <button class="btn-main" id="btn-master">Évaluer mon entreprise</button>
         </div>
     </div>
 
