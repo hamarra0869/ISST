@@ -6,7 +6,7 @@
     <title>ISST | Diagnostic Sécurité Express</title>
     <style>
         /* ==========================================
-           1. DESIGN SYSTEM ISST (WCAG AAA)
+           1. DESIGN SYSTEM ISST & VARIABLES
            ========================================== */
         :root {
             --isst-blue: #1b4985; 
@@ -17,6 +17,7 @@
             --color-text: #1e293b;
             --color-text-muted: #64748b;
             --color-danger: #d93025;
+            --color-success: #16a34a;
             --color-border: #cbd5e1;
 
             --font-main: system-ui, -apple-system, sans-serif;
@@ -26,21 +27,20 @@
         }
 
         /* ==========================================
-           2. ARCHITECTURE & VERROUILLAGE VIEWPORT
+           2. VERROUILLAGE VIEWPORT (Zéro Scroll Global)
            ========================================== */
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         html, body {
             height: 100%;
             width: 100%;
-            overflow: hidden; /* Empêche le rebond élastique sur iOS */
-            position: fixed; /* Fixation absolue du viewport */
+            overflow: hidden; 
+            position: fixed; 
             font-family: var(--font-main);
             background-color: var(--color-bg);
             color: var(--color-text);
         }
 
-        /* Conteneur principal centré sur Desktop, plein écran sur Mobile */
         .app-wrapper {
             display: flex;
             justify-content: center;
@@ -52,14 +52,17 @@
         .app-shell {
             width: 100%;
             max-width: 500px;
-            height: 100%; /* Prend 100% de la hauteur disponible fixée */
+            height: 100%; 
             background: var(--color-surface);
             display: flex;
             flex-direction: column;
             box-shadow: 0 0 25px rgba(27, 73, 133, 0.1);
+            position: relative;
         }
 
-        /* HEADER */
+        /* ==========================================
+           3. HEADER & SECRET TRIGGER
+           ========================================== */
         .header {
             background: var(--isst-blue);
             color: var(--color-surface);
@@ -67,10 +70,28 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-shrink: 0; /* Le header ne rétrécit jamais */
+            flex-shrink: 0; 
             border-bottom: 4px solid var(--isst-yellow);
         }
+        
+        /* Conteneur relatif pour le trigger invisible */
+        .logo-container {
+            position: relative;
+            padding: 5px 0; /* Élargir la zone de clic */
+        }
         .header h1 { font-size: 1.15rem; font-weight: 800; }
+        
+        /* Trigger invisible superposé au logo */
+        .secret-trigger {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -20px;
+            bottom: -10px;
+            z-index: 10;
+            background: transparent;
+        }
+
         .step-badge {
             background: rgba(255,255,255,0.15);
             padding: 4px 12px;
@@ -81,22 +102,21 @@
         }
 
         /* ==========================================
-           3. ZONE DE CONTENU (Scroll Interne Protégé)
+           4. ZONE DE CONTENU (SCREENS)
            ========================================== */
         .screen-container {
-            flex: 1 1 auto; /* Prend l'espace restant */
-            min-height: 0; /* CRITIQUE : Empêche le flex d'exploser la hauteur */
-            overflow-y: auto; /* Scroll interne uniquement si l'écran est minuscule */
+            flex: 1 1 auto; 
+            min-height: 0; 
+            overflow-y: auto; 
             display: flex;
             flex-direction: column;
-            position: relative;
         }
 
         .screen {
             flex: 1;
             display: none;
             flex-direction: column;
-            padding: max(1rem, 2vh) 1.25rem; /* Marges dynamiques */
+            padding: max(1rem, 2vh) 1.25rem; 
             justify-content: center;
             gap: max(0.75rem, 1.5vh);
         }
@@ -109,23 +129,10 @@
 
         /* COMPOSANTS UI */
         .hero-section { text-align: center; }
-        .icon-hero {
-            font-size: 3.5rem; /* Légèrement réduit pour mobile */
-            margin-bottom: 0.5rem;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-        }
-        .hero-title {
-            color: var(--isst-blue);
-            font-size: 1.4rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 0.75rem;
-        }
-        .hero-subtitle {
-            font-size: 0.95rem;
-            color: var(--color-text-muted);
-            margin-bottom: 1rem;
-        }
+        .icon-hero { font-size: 3.5rem; margin-bottom: 0.5rem; }
+        .hero-title { color: var(--isst-blue); font-size: 1.4rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
+        .hero-subtitle { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 1rem; }
+        
         .legal-trust-badge {
             background: var(--color-bg);
             border: 1px solid var(--color-border);
@@ -146,26 +153,30 @@
             margin-bottom: 0.4rem;
             display: block;
         }
-        select {
+        
+        /* Inputs & Selects sécurisés (Anti-Zoom iOS) */
+        select, input[type="tel"] {
             width: 100%;
             height: var(--cta-height);
             padding: 0 1rem;
-            font-size: 16px; /* 16px minimum = Anti Zoom iOS */
+            font-size: 16px; 
             border: 2px solid var(--color-border);
             border-radius: var(--radius-btn);
             background: var(--color-bg);
             color: var(--color-text);
             font-weight: 600;
             outline: none;
+        }
+        select {
             appearance: none;
             background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231b4985%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
             background-repeat: no-repeat;
             background-position: right 1rem top 50%;
             background-size: 0.8rem auto;
         }
-        select:focus { border-color: var(--isst-blue); }
+        select:focus, input[type="tel"]:focus { border-color: var(--isst-blue); }
 
-        /* CARTES DE QUESTIONS COMPRESSÉES */
+        /* CARTES DE QUESTIONS */
         .q-card {
             background: var(--color-surface);
             border: 2px solid var(--color-border);
@@ -177,17 +188,14 @@
         }
         .q-text {
             font-weight: 700;
-            font-size: 0.95rem; /* Ajusté pour éviter de prendre trop de lignes */
+            font-size: 0.95rem;
             color: var(--isst-blue);
             line-height: 1.25;
         }
-        .toggle-group {
-            display: flex;
-            gap: 0.5rem;
-        }
+        .toggle-group { display: flex; gap: 0.5rem; }
         .btn-toggle {
             flex: 1;
-            height: 44px; /* Suffisant en intra-carte */
+            height: 44px;
             border: 2px solid var(--color-border);
             border-radius: var(--radius-btn);
             background: var(--color-bg);
@@ -195,17 +203,10 @@
             font-size: 0.95rem;
             color: var(--color-text-muted);
             transition: all 0.2s;
+            cursor: pointer;
         }
-        .btn-toggle.active-yes {
-            background: #f0fdf4;
-            border-color: #16a34a;
-            color: #15803d;
-        }
-        .btn-toggle.active-no {
-            background: #fef2f2;
-            border-color: var(--color-danger);
-            color: var(--color-danger);
-        }
+        .btn-toggle.active-yes { background: #f0fdf4; border-color: var(--color-success); color: #15803d; }
+        .btn-toggle.active-no { background: #fef2f2; border-color: var(--color-danger); color: var(--color-danger); }
 
         /* VERDICT */
         .verdict-box {
@@ -227,10 +228,10 @@
         }
 
         /* ==========================================
-           4. THUMB ZONE (Footer Fixe & Indestructible)
+           5. THUMB ZONE (Footer Fixe)
            ========================================== */
         .footer-cta {
-            flex: 0 0 auto; /* Ne rétrécit pas, ne grandit pas */
+            flex: 0 0 auto;
             padding: 1rem 1.25rem;
             background: var(--color-surface);
             border-top: 1px solid var(--color-border);
@@ -252,10 +253,54 @@
             align-items: center;
             transition: transform 0.1s;
             box-shadow: 0 4px 12px rgba(255, 184, 0, 0.3);
+            cursor: pointer;
         }
         .btn-main:active { transform: scale(0.97); }
         .btn-main:disabled { background: var(--color-border); color: white; box-shadow: none;}
         .btn-whatsapp { background: var(--isst-blue); color: var(--isst-yellow); }
+
+        /* ==========================================
+           6. BOTTOM SHEET (Admin Backdoor)
+           ========================================== */
+        .admin-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .admin-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .admin-sheet {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+            border-radius: 20px 20px 0 0;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .admin-overlay.open .admin-sheet {
+            transform: translateY(0);
+        }
+        .admin-sheet h3 {
+            color: var(--isst-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
     </style>
 </head>
 <body>
@@ -264,7 +309,11 @@
         <div class="app-shell">
             
             <header class="header">
-                <h1>ISST EXPRESS</h1>
+                <div class="logo-container">
+                    <h1>ISST EXPRESS</h1>
+                    <!-- LE SECRET TRIGGER (Zéro pollution visuelle) -->
+                    <div class="secret-trigger" id="admin-trigger"></div>
+                </div>
                 <span class="step-badge" id="step-badge">Profil</span>
             </header>
 
@@ -311,7 +360,7 @@
                     </div>
                 </div>
 
-                <!-- ECRAN 2 : AUDIT FLASH COMPRESSÉ -->
+                <!-- ECRAN 2 : AUDIT FLASH -->
                 <div class="screen" id="screen-2">
                     <div class="q-card">
                         <div class="q-text">1. Vos équipes sont-elles à jour de leurs visites médicales annuelles ?</div>
@@ -351,9 +400,22 @@
                 </div>
             </div>
 
-            <!-- THUMB ZONE UNIVERSELLE (Ne bouge jamais) -->
+            <!-- THUMB ZONE UNIVERSELLE -->
             <div class="footer-cta">
                 <button class="btn-main" id="btn-master">Évaluer mon entreprise</button>
+            </div>
+            
+            <!-- BOTTOM SHEET ADMIN (Invisible par défaut) -->
+            <div class="admin-overlay" id="admin-overlay">
+                <div class="admin-sheet">
+                    <h3>Configuration Routage</h3>
+                    <label class="label">Numéro WhatsApp Réception (Format CI)</label>
+                    <input type="tel" id="admin-phone-input" inputmode="numeric" placeholder="Ex: 2250700000000">
+                    <div class="admin-actions">
+                        <button class="btn-toggle active-no" id="btn-admin-cancel" style="border:none;">Annuler</button>
+                        <button class="btn-toggle active-yes" id="btn-admin-save" style="border:none;">Enregistrer</button>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -361,6 +423,7 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            // --- LOGIQUE METIER & NAVIGATION ---
             let step = 0;
             const state = {
                 sector: "BTP & Construction",
@@ -388,7 +451,7 @@
                 return new Intl.NumberFormat('fr-FR').format(finalAmount) + " FCFA";
             }
 
-            document.querySelectorAll(".btn-toggle").forEach(btn => {
+            document.querySelectorAll(".btn-toggle:not(#btn-admin-cancel):not(#btn-admin-save)").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     const qIndex = e.target.getAttribute("data-q");
                     const val = e.target.getAttribute("data-val") === "true";
@@ -443,10 +506,50 @@
                     step = 3;
                 } 
                 else if (step === 3) {
-                    const phone = "2250000000000"; 
+                    // Récupération dynamique du numéro configuré
+                    const targetPhone = localStorage.getItem("isst_wa_phone") || "2250000000000"; 
                     const msg = `Bonjour ISST, suite au diagnostic de ma structure (${state.sector}, ${state.workforce}), je souhaite un accompagnement pour régulariser notre situation.`;
-                    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+                    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, "_blank");
                 }
+            });
+
+            // --- LOGIQUE SECRET ADMIN (La Backdoor) ---
+            const adminTrigger = document.getElementById("admin-trigger");
+            const adminOverlay = document.getElementById("admin-overlay");
+            const adminInput = document.getElementById("admin-phone-input");
+            const btnAdminCancel = document.getElementById("btn-admin-cancel");
+            const btnAdminSave = document.getElementById("btn-admin-save");
+            
+            let tapCount = 0;
+            let tapTimer;
+
+            // Détection du triple tap
+            adminTrigger.addEventListener("click", () => {
+                tapCount++;
+                clearTimeout(tapTimer);
+                
+                if (tapCount >= 3) {
+                    // Ouvrir le tiroir d'administration
+                    adminInput.value = localStorage.getItem("isst_wa_phone") || "";
+                    adminOverlay.classList.add("open");
+                    tapCount = 0;
+                } else {
+                    tapTimer = setTimeout(() => { tapCount = 0; }, 800); // 800ms pour faire 3 taps
+                }
+            });
+
+            // Fermer sans sauvegarder
+            btnAdminCancel.addEventListener("click", () => {
+                adminOverlay.classList.remove("open");
+            });
+
+            // Sauvegarder dans le localStorage
+            btnAdminSave.addEventListener("click", () => {
+                const newPhone = adminInput.value.replace(/\s+/g, '');
+                if (newPhone) {
+                    localStorage.setItem("isst_wa_phone", newPhone);
+                }
+                adminOverlay.classList.remove("open");
             });
         });
     </script>
