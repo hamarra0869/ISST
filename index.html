@@ -61,7 +61,7 @@
         }
 
         /* ==========================================
-           3. HEADER & SECRET TRIGGER
+           3. HEADER
            ========================================== */
         .header {
             background: var(--isst-blue);
@@ -74,23 +74,11 @@
             border-bottom: 4px solid var(--isst-yellow);
         }
         
-        /* Conteneur relatif pour le trigger invisible */
         .logo-container {
             position: relative;
-            padding: 5px 0; /* Élargir la zone de clic */
+            padding: 5px 0; 
         }
         .header h1 { font-size: 1.15rem; font-weight: 800; }
-        
-        /* Trigger invisible superposé au logo */
-        .secret-trigger {
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -20px;
-            bottom: -10px;
-            z-index: 10;
-            background: transparent;
-        }
 
         .step-badge {
             background: rgba(255,255,255,0.15);
@@ -154,8 +142,7 @@
             display: block;
         }
         
-        /* Inputs & Selects sécurisés (Anti-Zoom iOS) */
-        select, input[type="tel"] {
+        select, input[type="text"] {
             width: 100%;
             height: var(--cta-height);
             padding: 0 1rem;
@@ -174,7 +161,7 @@
             background-position: right 1rem top 50%;
             background-size: 0.8rem auto;
         }
-        select:focus, input[type="tel"]:focus { border-color: var(--isst-blue); }
+        select:focus, input[type="text"]:focus { border-color: var(--isst-blue); }
 
         /* CARTES DE QUESTIONS */
         .q-card {
@@ -216,15 +203,25 @@
             border-radius: var(--radius-md);
             border: 2px solid var(--color-border);
         }
-        .risk-amount {
-            font-size: 1.8rem;
+        
+        /* Nouveau style éthique pour le badge de risque */
+        .risk-badge {
+            font-size: 1.4rem;
             font-weight: 900;
-            color: var(--color-danger);
             margin: 0.75rem 0;
             padding: 0.75rem;
             background: var(--color-surface);
             border-radius: var(--radius-btn);
-            border: 2px dashed var(--color-danger);
+            border: 2px dashed;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .verdict-message {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+            font-weight: 600;
+            margin-top: 0.5rem;
         }
 
         /* ==========================================
@@ -237,8 +234,23 @@
             border-top: 1px solid var(--color-border);
             padding-bottom: calc(1rem + env(safe-area-inset-bottom));
             z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
         
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px;
+            text-align: center;
+            display: none; 
+        }
+
         .btn-main {
             width: 100%;
             height: var(--cta-height);
@@ -256,51 +268,8 @@
             cursor: pointer;
         }
         .btn-main:active { transform: scale(0.97); }
-        .btn-main:disabled { background: var(--color-border); color: white; box-shadow: none;}
-        .btn-whatsapp { background: var(--isst-blue); color: var(--isst-yellow); }
-
-        /* ==========================================
-           6. BOTTOM SHEET (Admin Backdoor)
-           ========================================== */
-        .admin-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(2px);
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .admin-overlay.open {
-            opacity: 1;
-            pointer-events: all;
-        }
-        .admin-sheet {
-            background: var(--color-surface);
-            padding: 1.5rem;
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
-            border-radius: 20px 20px 0 0;
-            transform: translateY(100%);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .admin-overlay.open .admin-sheet {
-            transform: translateY(0);
-        }
-        .admin-sheet h3 {
-            color: var(--isst-blue);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-        .admin-actions {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
+        .btn-main:disabled { background: var(--color-border); color: white; box-shadow: none; opacity: 0.7; }
+        .btn-whatsapp { background: var(--isst-blue); color: var(--color-surface); box-shadow: 0 4px 12px rgba(27, 73, 133, 0.3); }
     </style>
 </head>
 <body>
@@ -311,8 +280,6 @@
             <header class="header">
                 <div class="logo-container">
                     <h1>ISST EXPRESS</h1>
-                    <!-- LE SECRET TRIGGER (Zéro pollution visuelle) -->
-                    <div class="secret-trigger" id="admin-trigger"></div>
                 </div>
                 <span class="step-badge" id="step-badge">Profil</span>
             </header>
@@ -339,6 +306,12 @@
                 <!-- ECRAN 1 : PROFILAGE -->
                 <div class="screen" id="screen-1">
                     <div class="icon-hero">🏭</div>
+                    
+                    <div>
+                        <label class="label">Nom de la structure :</label>
+                        <input type="text" id="input-company" placeholder="Ex: Ma Structure BTP" autocomplete="organization">
+                    </div>
+
                     <div>
                         <label class="label">Secteur d'activité :</label>
                         <select id="sel-sector">
@@ -370,14 +343,14 @@
                         </div>
                     </div>
                     <div class="q-card">
-                        <div class="q-text">2. Avez-vous un document évaluant vos risques de moins d'un an ?</div>
+                        <div class="q-text">2. Avez-vous rédigé votre document d'évaluation des risques cette année ?</div>
                         <div class="toggle-group">
                             <button class="btn-toggle" data-q="1" data-val="false">NON</button>
                             <button class="btn-toggle" data-q="1" data-val="true">OUI</button>
                         </div>
                     </div>
                     <div class="q-card">
-                        <div class="q-text">3. Êtes-vous serein en cas d'inspection surprise du travail demain ?</div>
+                        <div class="q-text">3. Avez-vous un secouriste formé et du matériel de premier secours à jour ?</div>
                         <div class="toggle-group">
                             <button class="btn-toggle" data-q="2" data-val="false">NON</button>
                             <button class="btn-toggle" data-q="2" data-val="true">OUI</button>
@@ -385,37 +358,24 @@
                     </div>
                 </div>
 
-                <!-- ECRAN 3 : VERDICT -->
+                <!-- ECRAN 3 : VERDICT (Nouveau design éthique) -->
                 <div class="screen" id="screen-3">
                     <div class="verdict-box">
                         <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">⚖️</div>
                         <h2 style="font-size: 1.25rem; color: var(--isst-blue); margin-bottom: 0.25rem; font-weight: 800;">Bilan de Conformité</h2>
                         <p style="color: var(--color-text-muted); font-size: 0.9rem; font-weight: 600;" id="verdict-context">-</p>
                         
-                        <div class="risk-amount" id="risk-amount">-- FCFA</div>
+                        <div class="risk-badge" id="risk-badge">--</div>
                         
-                        <p style="font-weight: 700; color: var(--color-text); margin-bottom: 0.25rem; font-size: 0.95rem;">Sanctions légales estimées.</p>
-                        <p style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.3;">ISST vous accompagne pour sécuriser vos opérations avec des solutions conformes à la réglementation locale.</p>
+                        <p class="verdict-message" id="verdict-message">-</p>
                     </div>
                 </div>
             </div>
 
             <!-- THUMB ZONE UNIVERSELLE -->
             <div class="footer-cta">
+                <button class="btn-back" id="btn-back">← Revenir à l'étape précédente</button>
                 <button class="btn-main" id="btn-master">Évaluer mon entreprise</button>
-            </div>
-            
-            <!-- BOTTOM SHEET ADMIN (Invisible par défaut) -->
-            <div class="admin-overlay" id="admin-overlay">
-                <div class="admin-sheet">
-                    <h3>Configuration Routage</h3>
-                    <label class="label">Numéro WhatsApp Réception (Format CI)</label>
-                    <input type="tel" id="admin-phone-input" inputmode="numeric" placeholder="Ex: 2250700000000">
-                    <div class="admin-actions">
-                        <button class="btn-toggle active-no" id="btn-admin-cancel" style="border:none;">Annuler</button>
-                        <button class="btn-toggle active-yes" id="btn-admin-save" style="border:none;">Enregistrer</button>
-                    </div>
-                </div>
             </div>
 
         </div>
@@ -423,16 +383,23 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // --- LOGIQUE METIER & NAVIGATION ---
+            // --- CONFIGURATION DU NUMERO WHATSAPP ISST ---
+            const ISST_WHATSAPP_PHONE = "2250707899458"; 
+
+            // --- ETAT GLOBAL ---
             let step = 0;
             const state = {
+                companyName: "",
                 sector: "BTP & Construction",
                 workforce: "Moins de 10 salariés",
                 answers: [null, null, null]
             };
 
+            // --- ELEMENTS DU DOM ---
             const btnMaster = document.getElementById("btn-master");
+            const btnBack = document.getElementById("btn-back");
             const stepBadge = document.getElementById("step-badge");
+            const inputCompany = document.getElementById("input-company");
             const screens = [
                 document.getElementById("screen-0"),
                 document.getElementById("screen-1"),
@@ -440,18 +407,83 @@
                 document.getElementById("screen-3")
             ];
 
-            function getPenaltyEstimate() {
+            // --- LOGIQUE METIER (Intégrité et Zéro Jargon) ---
+            function getConformityStatus() {
                 const countFails = state.answers.filter(a => a === false).length;
-                if (countFails === 0) return "Risque Faible";
-                let base = 1500000;
-                if (state.workforce.includes("10")) base = 3500000;
-                if (state.workforce.includes("26")) base = 7500000;
-                if (state.workforce.includes("50")) base = 12000000;
-                const finalAmount = base + ((countFails - 1) * (base * 0.4));
-                return new Intl.NumberFormat('fr-FR').format(finalAmount) + " FCFA";
+                
+                if (countFails === 0) {
+                    return {
+                        level: "Conformité Optimale",
+                        color: "var(--color-success)",
+                        message: "Félicitations, vos indicateurs de base sont au vert. ISST peut vous accompagner pour consolider et certifier vos acquis."
+                    };
+                } else if (countFails === 1) {
+                    return {
+                        level: "Exposition Modérée",
+                        color: "var(--isst-yellow)",
+                        message: "Des failles administratives ont été détectées. Une mise en conformité est conseillée pour éviter des sanctions lors d'un contrôle."
+                    };
+                } else {
+                    return {
+                        level: "Vulnérabilité Critique",
+                        color: "var(--color-danger)",
+                        message: "En l'état, votre structure s'expose à d'éventuelles mises en demeure de l'Inspection du Travail et à une non-couverture CNPS en cas d'accident."
+                    };
+                }
             }
 
-            document.querySelectorAll(".btn-toggle:not(#btn-admin-cancel):not(#btn-admin-save)").forEach(btn => {
+            // Moteur d'interface (Rendu conditionnel centralisé)
+            function updateUI() {
+                screens.forEach((screen, idx) => {
+                    if (idx === step) screen.classList.add("active");
+                    else screen.classList.remove("active");
+                });
+
+                btnBack.style.display = step > 0 ? "block" : "none";
+                btnMaster.classList.remove("btn-whatsapp");
+
+                if (step === 0) {
+                    stepBadge.style.display = "none";
+                    btnMaster.textContent = "Évaluer mon entreprise";
+                    btnMaster.disabled = false;
+                } 
+                else if (step === 1) {
+                    stepBadge.style.display = "block";
+                    stepBadge.textContent = "Étape 1/2";
+                    btnMaster.textContent = "Suivant";
+                    
+                    const companyVal = inputCompany.value.trim();
+                    btnMaster.disabled = companyVal.length === 0;
+                } 
+                else if (step === 2) {
+                    stepBadge.textContent = "Étape 2/2";
+                    const allAnswered = !state.answers.includes(null);
+                    btnMaster.textContent = allAnswered ? "Voir mon diagnostic final" : "Répondez aux 3 questions";
+                    btnMaster.disabled = !allAnswered;
+                } 
+                else if (step === 3) {
+                    stepBadge.textContent = "Verdict final";
+                    btnMaster.innerHTML = "💬 Contacter un expert ISST";
+                    btnMaster.classList.add("btn-whatsapp");
+                    btnMaster.disabled = false;
+                    
+                    document.getElementById("verdict-context").textContent = `${state.companyName} | ${state.sector}`;
+                    
+                    const status = getConformityStatus();
+                    const badge = document.getElementById("risk-badge");
+                    badge.textContent = status.level;
+                    badge.style.color = status.color;
+                    badge.style.borderColor = status.color;
+                    
+                    document.getElementById("verdict-message").textContent = status.message;
+                }
+            }
+
+            inputCompany.addEventListener("input", () => {
+                if (step === 1) updateUI();
+            });
+
+            document.querySelectorAll(".btn-toggle").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     const qIndex = e.target.getAttribute("data-q");
                     const val = e.target.getAttribute("data-val") === "true";
@@ -465,92 +497,39 @@
                     if (val) e.target.classList.add("active-yes");
                     else e.target.classList.add("active-no");
 
-                    if (!state.answers.includes(null)) {
-                        btnMaster.disabled = false;
-                        btnMaster.textContent = "Voir mon diagnostic financier";
-                    }
+                    if (step === 2) updateUI();
                 });
             });
 
             btnMaster.addEventListener("click", () => {
-                if (step === 0) {
-                    screens[0].classList.remove("active");
-                    screens[1].classList.add("active");
-                    stepBadge.style.display = "block";
-                    stepBadge.textContent = "Étape 1/2";
-                    btnMaster.textContent = "Suivant";
-                    step = 1;
-                } 
-                else if (step === 1) {
+                if (step === 1) {
+                    state.companyName = inputCompany.value.trim();
                     state.sector = document.getElementById("sel-sector").value;
                     state.workforce = document.getElementById("sel-workforce").value;
-                    
-                    screens[1].classList.remove("active");
-                    screens[2].classList.add("active");
-                    stepBadge.textContent = "Étape 2/2";
-                    
-                    btnMaster.disabled = true;
-                    btnMaster.textContent = "Répondez aux 3 questions";
-                    step = 2;
+                    step++;
+                    updateUI();
                 } 
-                else if (step === 2) {
-                    screens[2].classList.remove("active");
-                    screens[3].classList.add("active");
-                    stepBadge.textContent = "Verdict";
-                    
-                    document.getElementById("verdict-context").textContent = `${state.sector} (${state.workforce})`;
-                    document.getElementById("risk-amount").textContent = getPenaltyEstimate();
-                    
-                    btnMaster.innerHTML = "💬 Contacter un expert ISST";
-                    btnMaster.classList.add("btn-whatsapp");
-                    step = 3;
+                else if (step < 3) {
+                    step++;
+                    updateUI();
                 } 
                 else if (step === 3) {
-                    // Récupération dynamique du numéro configuré
-                    const targetPhone = localStorage.getItem("isst_wa_phone") || "2250000000000"; 
-                    const msg = `Bonjour ISST, suite au diagnostic de ma structure (${state.sector}, ${state.workforce}), je souhaite un accompagnement pour régulariser notre situation.`;
-                    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+                    const status = getConformityStatus();
+                    // Copywriting formel et très professionnel
+                    const msg = `Bonjour l'équipe ISST,\n\nSuite à la réalisation du diagnostic express de conformité de notre structure, je souhaite solliciter votre expertise pour un accompagnement personnalisé.\n\n📋 *Fiche d'identification :*\n- Entreprise : ${state.companyName}\n- Secteur : ${state.sector}\n- Effectif : ${state.workforce}\n- Bilan de conformité : ${status.level}\n\nDans l'attente de votre retour, merci d'avance.`;
+                    
+                    window.open(`https://wa.me/${ISST_WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
                 }
             });
 
-            // --- LOGIQUE SECRET ADMIN (La Backdoor) ---
-            const adminTrigger = document.getElementById("admin-trigger");
-            const adminOverlay = document.getElementById("admin-overlay");
-            const adminInput = document.getElementById("admin-phone-input");
-            const btnAdminCancel = document.getElementById("btn-admin-cancel");
-            const btnAdminSave = document.getElementById("btn-admin-save");
-            
-            let tapCount = 0;
-            let tapTimer;
-
-            // Détection du triple tap
-            adminTrigger.addEventListener("click", () => {
-                tapCount++;
-                clearTimeout(tapTimer);
-                
-                if (tapCount >= 3) {
-                    // Ouvrir le tiroir d'administration
-                    adminInput.value = localStorage.getItem("isst_wa_phone") || "";
-                    adminOverlay.classList.add("open");
-                    tapCount = 0;
-                } else {
-                    tapTimer = setTimeout(() => { tapCount = 0; }, 800); // 800ms pour faire 3 taps
+            btnBack.addEventListener("click", () => {
+                if (step > 0) {
+                    step--;
+                    updateUI();
                 }
             });
 
-            // Fermer sans sauvegarder
-            btnAdminCancel.addEventListener("click", () => {
-                adminOverlay.classList.remove("open");
-            });
-
-            // Sauvegarder dans le localStorage
-            btnAdminSave.addEventListener("click", () => {
-                const newPhone = adminInput.value.replace(/\s+/g, '');
-                if (newPhone) {
-                    localStorage.setItem("isst_wa_phone", newPhone);
-                }
-                adminOverlay.classList.remove("open");
-            });
+            updateUI();
         });
     </script>
 </body>
