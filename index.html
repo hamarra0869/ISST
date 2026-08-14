@@ -130,54 +130,54 @@
     </section>
 
     <!-- LA GRILLE DE RENTABILITÉ (Avant / Après) -->
-    <section class="py-16 px-5 bg-white border-y border-slate-100">
+    <section class="py-16 px-4 md:px-5 bg-white border-y border-slate-100">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-black text-center mb-12 text-slate-900">Le Contraste de Rentabilité</h2>
+            <h2 class="text-2xl md:text-3xl font-black text-center mb-8 md:mb-12 text-slate-900">Le Contraste de Rentabilité</h2>
             
-            <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-sm border border-slate-200">
+            <div class="bg-slate-50 rounded-2xl md:rounded-3xl overflow-hidden shadow-sm border border-slate-200">
                 <!-- Header -->
                 <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-4 bg-slate-200 font-bold text-slate-600 uppercase tracking-wider text-xs">Gestion Classique</div>
-                    <div class="p-4 bg-isst-blue text-white font-black uppercase tracking-wider text-xs shadow-inner">Approche ISST</div>
+                    <div class="p-3 md:p-4 bg-slate-200 font-bold text-slate-600 uppercase tracking-wider text-[10px] md:text-xs">Gestion Classique</div>
+                    <div class="p-3 md:p-4 bg-isst-blue text-white font-black uppercase tracking-wider text-[10px] md:text-xs shadow-inner">Approche ISST</div>
                 </div>
                 
                 <!-- Ligne 1 -->
                 <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        La sécurité est une <span class="text-red-500 font-bold ml-1">contrainte financière</span>
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        <p>La sécurité est une <br class="md:hidden"><span class="text-red-500 font-bold">contrainte financière</span></p>
                     </div>
-                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        Un <span class="text-isst-blue mx-1">levier de croissance</span> net
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        <p>Un <span class="text-isst-blue">levier de croissance</span> net</p>
                     </div>
                 </div>
 
                 <!-- Ligne 2 -->
                 <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        Réaction post-accident (arrêts, coûts)
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        <p>Réaction post-accident <br class="md:hidden"><span class="text-[10px] md:text-xs opacity-80">(arrêts, coûts)</span></p>
                     </div>
-                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        Prévention et continuité opérationnelle
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        <p>Prévention et continuité opérationnelle</p>
                     </div>
                 </div>
 
                 <!-- Ligne 3 -->
                 <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        Turnover et <span class="text-red-500 font-bold ml-1">sanctions administratives</span>
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        <p>Turnover et <br class="md:hidden"><span class="text-red-500 font-bold">sanctions administratives</span></p>
                     </div>
-                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        Sérénité juridique totale
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        <p>Sérénité juridique totale</p>
                     </div>
                 </div>
                 
                 <!-- Ligne 4 -->
                 <div class="grid grid-cols-2 text-center">
-                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        Charges d'exploitation pures
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        <p>Charges d'exploitation pures</p>
                     </div>
-                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        Récupération via <span class="text-isst-blue underline decoration-isst-yellow ml-1">fonds FDFP</span>
+                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        <p>Récupération via <br class="md:hidden"><span class="text-isst-blue underline decoration-isst-yellow">fonds FDFP</span></p>
                     </div>
                 </div>
             </div>
@@ -228,7 +228,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'isst-landing-v3.html';
+            a.download = 'isst-landing-v4.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
