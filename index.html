@@ -1,536 +1,239 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ISST | Diagnostic Sécurité Express</title>
+    <title>ISST | Performance & Rentabilité SST</title>
+    <!-- PWA Meta -->
+    <meta name="theme-color" content="#1e40af">
+    <link rel="manifest" href="data:application/manifest+json,{'name':'ISST ROI','short_name':'ISST','start_url':'.','display':'standalone','background_color':'#ffffff','theme_color':'#1e40af'}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* ==========================================
-           1. DESIGN SYSTEM ISST & VARIABLES
-           ========================================== */
-        :root {
-            --isst-blue: #1b4985; 
-            --isst-yellow: #ffb800; 
-            
-            --color-surface: #ffffff;
-            --color-bg: #f4f7fb; 
-            --color-text: #1e293b;
-            --color-text-muted: #64748b;
-            --color-danger: #d93025;
-            --color-success: #16a34a;
-            --color-border: #cbd5e1;
-
-            --font-main: system-ui, -apple-system, sans-serif;
-            --radius-md: 12px;
-            --radius-btn: 8px;
-            --cta-height: 56px; 
-        }
-
-        /* ==========================================
-           2. VERROUILLAGE VIEWPORT (Zéro Scroll Global)
-           ========================================== */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow: hidden; 
-            position: fixed; 
-            font-family: var(--font-main);
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-
-        .app-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
-            width: 100%;
-        }
-
-        .app-shell {
-            width: 100%;
-            max-width: 500px;
-            height: 100%; 
-            background: var(--color-surface);
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 0 25px rgba(27, 73, 133, 0.1);
-            position: relative;
-        }
-
-        /* ==========================================
-           3. HEADER
-           ========================================== */
-        .header {
-            background: var(--isst-blue);
-            color: var(--color-surface);
-            padding: 1rem 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-shrink: 0; 
-            border-bottom: 4px solid var(--isst-yellow);
-        }
-        
-        .logo-container {
-            position: relative;
-            padding: 5px 0; 
-        }
-        .header h1 { font-size: 1.15rem; font-weight: 800; }
-
-        .step-badge {
-            background: rgba(255,255,255,0.15);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: none; 
-        }
-
-        /* ==========================================
-           4. ZONE DE CONTENU (SCREENS)
-           ========================================== */
-        .screen-container {
-            flex: 1 1 auto; 
-            min-height: 0; 
-            overflow-y: auto; 
-            display: flex;
-            flex-direction: column;
-        }
-
-        .screen {
-            flex: 1;
-            display: none;
-            flex-direction: column;
-            padding: max(1rem, 2vh) 1.25rem; 
-            justify-content: center;
-            gap: max(0.75rem, 1.5vh);
-        }
-        .screen.active { display: flex; animation: slideIn 0.3s ease; }
-        
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(8px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        /* COMPOSANTS UI */
-        .hero-section { text-align: center; }
-        .icon-hero { font-size: 3.5rem; margin-bottom: 0.5rem; }
-        .hero-title { color: var(--isst-blue); font-size: 1.4rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
-        .hero-subtitle { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 1rem; }
-        
-        .legal-trust-badge {
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-            padding: 0.85rem;
-            text-align: left;
-            font-size: 0.8rem;
-            color: var(--color-text-muted);
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--isst-blue);
-            margin-bottom: 0.4rem;
-            display: block;
-        }
-        
-        select, input[type="text"] {
-            width: 100%;
-            height: var(--cta-height);
-            padding: 0 1rem;
-            font-size: 16px; 
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-btn);
-            background: var(--color-bg);
-            color: var(--color-text);
-            font-weight: 600;
-            outline: none;
-        }
-        select {
-            appearance: none;
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231b4985%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem top 50%;
-            background-size: 0.8rem auto;
-        }
-        select:focus, input[type="text"]:focus { border-color: var(--isst-blue); }
-
-        /* CARTES DE QUESTIONS */
-        .q-card {
-            background: var(--color-surface);
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-md);
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .q-text {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--isst-blue);
-            line-height: 1.25;
-        }
-        .toggle-group { display: flex; gap: 0.5rem; }
-        .btn-toggle {
-            flex: 1;
-            height: 44px;
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-btn);
-            background: var(--color-bg);
-            font-weight: 800;
-            font-size: 0.95rem;
-            color: var(--color-text-muted);
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .btn-toggle.active-yes { background: #f0fdf4; border-color: var(--color-success); color: #15803d; }
-        .btn-toggle.active-no { background: #fef2f2; border-color: var(--color-danger); color: var(--color-danger); }
-
-        /* VERDICT */
-        .verdict-box {
-            text-align: center;
-            background: var(--color-bg);
-            padding: 1.5rem 1rem;
-            border-radius: var(--radius-md);
-            border: 2px solid var(--color-border);
-        }
-        
-        /* Nouveau style éthique pour le badge de risque */
-        .risk-badge {
-            font-size: 1.4rem;
-            font-weight: 900;
-            margin: 0.75rem 0;
-            padding: 0.75rem;
-            background: var(--color-surface);
-            border-radius: var(--radius-btn);
-            border: 2px dashed;
-            transition: color 0.3s, border-color 0.3s;
-        }
-
-        .verdict-message {
-            font-size: 0.9rem;
-            color: var(--color-text-muted);
-            line-height: 1.4;
-            font-weight: 600;
-            margin-top: 0.5rem;
-        }
-
-        /* ==========================================
-           5. THUMB ZONE (Footer Fixe)
-           ========================================== */
-        .footer-cta {
-            flex: 0 0 auto;
-            padding: 1rem 1.25rem;
-            background: var(--color-surface);
-            border-top: 1px solid var(--color-border);
-            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .btn-back {
-            background: none;
-            border: none;
-            color: var(--color-text-muted);
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 5px;
-            text-align: center;
-            display: none; 
-        }
-
-        .btn-main {
-            width: 100%;
-            height: var(--cta-height);
-            border: none;
-            border-radius: var(--radius-btn);
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--isst-blue);
-            background: var(--isst-yellow);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.1s;
-            box-shadow: 0 4px 12px rgba(255, 184, 0, 0.3);
-            cursor: pointer;
-        }
-        .btn-main:active { transform: scale(0.97); }
-        .btn-main:disabled { background: var(--color-border); color: white; box-shadow: none; opacity: 0.7; }
-        .btn-whatsapp { background: var(--isst-blue); color: var(--color-surface); box-shadow: 0 4px 12px rgba(27, 73, 133, 0.3); }
+        :root { --isst-blue: #1e40af; --isst-yellow: #facc15; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #ffffff; }
+        .bg-isst-blue { background-color: var(--isst-blue); }
+        .text-isst-blue { color: var(--isst-blue); }
+        .bg-isst-yellow { background-color: var(--isst-yellow); }
+        .border-isst-yellow { border-color: var(--isst-yellow); }
     </style>
 </head>
-<body>
+<body class="text-slate-900 overflow-x-hidden">
 
-    <div class="app-wrapper">
-        <div class="app-shell">
-            
-            <header class="header">
-                <div class="logo-container">
-                    <h1>ISST EXPRESS</h1>
-                </div>
-                <span class="step-badge" id="step-badge">Profil</span>
-            </header>
-
-            <div class="screen-container">
-                <!-- ECRAN 0 : ACCROCHE LEAD MAGNET -->
-                <div class="screen active" id="screen-0">
-                    <div class="hero-section">
-                        <div class="icon-hero">🛡️</div>
-                        <h2 class="hero-title">Un environnement de travail sûr commence avec nous.</h2>
-                        <p class="hero-subtitle">Évaluez la conformité de votre structure en 30 secondes et découvrez vos risques légaux.</p>
-                    </div>
-                    
-                    <div class="legal-trust-badge">
-                        <span style="font-size: 1.5rem;">📋</span>
-                        <div>
-                            <strong>Ivoire Santé Sécurité (ISST)</strong><br>
-                            Formations, Études et Avis.<br>
-                            Expertise conforme à la législation.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ECRAN 1 : PROFILAGE -->
-                <div class="screen" id="screen-1">
-                    <div class="icon-hero">🏭</div>
-                    
-                    <div>
-                        <label class="label">Nom de la structure :</label>
-                        <input type="text" id="input-company" placeholder="Ex: Ma Structure BTP" autocomplete="organization">
-                    </div>
-
-                    <div>
-                        <label class="label">Secteur d'activité :</label>
-                        <select id="sel-sector">
-                            <option value="BTP & Construction">BTP & Construction</option>
-                            <option value="Agro-industrie">Agro-industrie</option>
-                            <option value="Mines & Extraction">Mines & Extraction</option>
-                            <option value="Logistique & Transport">Logistique & Transport</option>
-                            <option value="Commerce & Services">Commerce & Services</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label">Taille de l'entreprise :</label>
-                        <select id="sel-workforce">
-                            <option value="Moins de 10 salariés">Moins de 10 salariés</option>
-                            <option value="10 à 25 salariés">10 à 25 salariés</option>
-                            <option value="26 à 50 salariés">26 à 50 salariés</option>
-                            <option value="Plus de 50 salariés">Plus de 50 salariés</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- ECRAN 2 : AUDIT FLASH -->
-                <div class="screen" id="screen-2">
-                    <div class="q-card">
-                        <div class="q-text">1. Vos équipes sont-elles à jour de leurs visites médicales annuelles ?</div>
-                        <div class="toggle-group">
-                            <button class="btn-toggle" data-q="0" data-val="false">NON</button>
-                            <button class="btn-toggle" data-q="0" data-val="true">OUI</button>
-                        </div>
-                    </div>
-                    <div class="q-card">
-                        <div class="q-text">2. Avez-vous rédigé votre document d'évaluation des risques cette année ?</div>
-                        <div class="toggle-group">
-                            <button class="btn-toggle" data-q="1" data-val="false">NON</button>
-                            <button class="btn-toggle" data-q="1" data-val="true">OUI</button>
-                        </div>
-                    </div>
-                    <div class="q-card">
-                        <div class="q-text">3. Avez-vous un secouriste formé et du matériel de premier secours à jour ?</div>
-                        <div class="toggle-group">
-                            <button class="btn-toggle" data-q="2" data-val="false">NON</button>
-                            <button class="btn-toggle" data-q="2" data-val="true">OUI</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ECRAN 3 : VERDICT (Nouveau design éthique) -->
-                <div class="screen" id="screen-3">
-                    <div class="verdict-box">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">⚖️</div>
-                        <h2 style="font-size: 1.25rem; color: var(--isst-blue); margin-bottom: 0.25rem; font-weight: 800;">Bilan de Conformité</h2>
-                        <p style="color: var(--color-text-muted); font-size: 0.9rem; font-weight: 600;" id="verdict-context">-</p>
-                        
-                        <div class="risk-badge" id="risk-badge">--</div>
-                        
-                        <p class="verdict-message" id="verdict-message">-</p>
-                    </div>
-                </div>
+    <!-- Navigation Minimaliste -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-5 py-3 flex justify-between items-center">
+            <span class="font-black text-2xl tracking-tighter text-isst-blue">ISST</span>
+            <div class="flex items-center gap-2">
+                <button onclick="downloadPage()" class="bg-slate-100 text-slate-700 px-3 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-slate-200 transition-colors" title="Télécharger la page">
+                    <i class="fas fa-download"></i>
+                </button>
+                <a href="tel:+2250555167477" class="bg-isst-blue text-white px-5 py-2 rounded-full text-xs font-bold shadow-lg shadow-blue-200">
+                    <i class="fas fa-phone-alt mr-2"></i> URGENCE SST
+                </a>
             </div>
-
-            <!-- THUMB ZONE UNIVERSELLE -->
-            <div class="footer-cta">
-                <button class="btn-back" id="btn-back">← Revenir à l'étape précédente</button>
-                <button class="btn-main" id="btn-master">Évaluer mon entreprise</button>
-            </div>
-
         </div>
-    </div>
+    </nav>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            // --- CONFIGURATION DU NUMERO WHATSAPP ISST ---
-            const ISST_WHATSAPP_PHONE = "2250707899458"; 
+    <!-- HERO SECTION : L'Accroche Rentabilité -->
+    <section class="pt-12 pb-16 px-5 text-center bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-black leading-tight mb-6 text-slate-900">
+                La sécurité n'est pas un coût, c'est votre <span class="text-isst-blue underline decoration-yellow-400">meilleur levier de productivité</span>.
+            </h1>
+            <p class="text-lg text-slate-600 font-medium mb-10 leading-relaxed">
+                30 ans d'expertise à Abidjan pour transformer votre environnement de travail en actif financier. <br class="hidden md:block">
+                <strong>Réduisez les arrêts, augmentez les marges.</strong>
+            </p>
+            <a href="#diagnostic" class="inline-block bg-isst-yellow text-blue-900 font-black px-8 py-5 rounded-2xl text-lg shadow-xl hover:scale-105 transition-transform">
+                RÉSERVEZ VOTRE DIAGNOSTIC GRATUIT <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
 
-            // --- ETAT GLOBAL ---
-            let step = 0;
-            const state = {
-                companyName: "",
-                sector: "BTP & Construction",
-                workforce: "Moins de 10 salariés",
-                answers: [null, null, null]
-            };
+    <!-- LE COÛT CACHÉ DE L'INACTION (Agitation) -->
+    <section class="py-16 bg-slate-100 text-slate-900 px-5">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl font-black mb-10 text-center uppercase tracking-wider text-isst-blue">Le Coût Caché de l'Inaction</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
+                    <p class="text-3xl font-black text-red-500 mb-2">+15%</p>
+                    <p class="text-sm font-bold opacity-80">De perte de marge brute liée aux accidents du travail non anticipés.</p>
+                </div>
+                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
+                    <p class="text-3xl font-black text-red-500 mb-2">22%</p>
+                    <p class="text-sm font-bold opacity-80">De surcoût de recrutement dû au turnover des salariés non protégés.</p>
+                </div>
+                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
+                    <p class="text-3xl font-black text-red-500 mb-2">IMMÉDIAT</p>
+                    <p class="text-sm font-bold opacity-80">Risque de sanctions administratives et suspension de couverture CNPS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            // --- ELEMENTS DU DOM ---
-            const btnMaster = document.getElementById("btn-master");
-            const btnBack = document.getElementById("btn-back");
-            const stepBadge = document.getElementById("step-badge");
-            const inputCompany = document.getElementById("input-company");
-            const screens = [
-                document.getElementById("screen-0"),
-                document.getElementById("screen-1"),
-                document.getElementById("screen-2"),
-                document.getElementById("screen-3")
-            ];
+    <!-- PREUVE PAR L'EXPERTISE (Autorité) -->
+    <section class="py-16 px-5 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-8 text-center">Ils nous confient leur Capital Humain</p>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-6 items-center opacity-40 grayscale contrast-125 mb-16">
+                <span class="font-black text-lg italic">P.A.A</span>
+                <span class="font-black text-lg italic">PETROCI</span>
+                <span class="font-black text-lg italic">SOGB</span>
+                <span class="font-black text-lg italic">ORANGE</span>
+                <span class="font-black text-lg italic">CIE</span>
+                <span class="font-black text-lg italic">SIR</span>
+            </div>
+            <div class="bg-isst-blue/5 p-8 rounded-[40px] border border-isst-blue/10">
+                <p class="text-isst-blue font-black text-xl mb-2 italic">Levier Financier Majeur</p>
+                <p class="text-slate-600 font-bold text-sm">
+                    Agrément <strong>FDFP</strong> : Récupérez votre investissement via le financement de vos actions de formation continue.
+                </p>
+            </div>
+        </div>
+    </section>
 
-            // --- LOGIQUE METIER (Intégrité et Zéro Jargon) ---
-            function getConformityStatus() {
-                const countFails = state.answers.filter(a => a === false).length;
+    <!-- RENTABILITÉ PURE (Solution) -->
+    <section class="py-16 px-5 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-12">Nos Outils d'Optimisation</h2>
+            <div class="space-y-4">
+                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-shield-virus text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg">Audits Anti-Sanctions</h3>
+                        <p class="text-xs text-slate-500 font-bold">Zéro faille face à l'Inspection du Travail et sécurisation juridique totale.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-users-cog text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg">Formations Fidélisantes</h3>
+                        <p class="text-xs text-slate-500 font-bold">Réduisez le turnover en valorisant vos équipes par la sécurité.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg">Médecine de Performance</h3>
+                        <p class="text-xs text-slate-500 font-bold">Stabilisez votre taux de présence et maximisez la productivité horaire.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LA GRILLE DE RENTABILITÉ (Avant / Après) -->
+    <section class="py-16 px-5 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-12 text-slate-900">Le Contraste de Rentabilité</h2>
+            
+            <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-sm border border-slate-200">
+                <!-- Header -->
+                <div class="grid grid-cols-2 text-center border-b border-slate-200">
+                    <div class="p-4 bg-slate-200 font-bold text-slate-600 uppercase tracking-wider text-xs">Gestion Classique</div>
+                    <div class="p-4 bg-isst-blue text-white font-black uppercase tracking-wider text-xs shadow-inner">Approche ISST</div>
+                </div>
                 
-                if (countFails === 0) {
-                    return {
-                        level: "Conformité Optimale",
-                        color: "var(--color-success)",
-                        message: "Félicitations, vos indicateurs de base sont au vert. ISST peut vous accompagner pour consolider et certifier vos acquis."
-                    };
-                } else if (countFails === 1) {
-                    return {
-                        level: "Exposition Modérée",
-                        color: "var(--isst-yellow)",
-                        message: "Des failles administratives ont été détectées. Une mise en conformité est conseillée pour éviter des sanctions lors d'un contrôle."
-                    };
-                } else {
-                    return {
-                        level: "Vulnérabilité Critique",
-                        color: "var(--color-danger)",
-                        message: "En l'état, votre structure s'expose à d'éventuelles mises en demeure de l'Inspection du Travail et à une non-couverture CNPS en cas d'accident."
-                    };
-                }
-            }
+                <!-- Ligne 1 -->
+                <div class="grid grid-cols-2 text-center border-b border-slate-200">
+                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        La sécurité est une <span class="text-red-500 font-bold ml-1">contrainte financière</span>
+                    </div>
+                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        Un <span class="text-isst-blue mx-1">levier de croissance</span> net
+                    </div>
+                </div>
 
-            // Moteur d'interface (Rendu conditionnel centralisé)
-            function updateUI() {
-                screens.forEach((screen, idx) => {
-                    if (idx === step) screen.classList.add("active");
-                    else screen.classList.remove("active");
-                });
+                <!-- Ligne 2 -->
+                <div class="grid grid-cols-2 text-center border-b border-slate-200">
+                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        Réaction post-accident (arrêts, coûts)
+                    </div>
+                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        Prévention et continuité opérationnelle
+                    </div>
+                </div>
 
-                btnBack.style.display = step > 0 ? "block" : "none";
-                btnMaster.classList.remove("btn-whatsapp");
+                <!-- Ligne 3 -->
+                <div class="grid grid-cols-2 text-center border-b border-slate-200">
+                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        Turnover et <span class="text-red-500 font-bold ml-1">sanctions administratives</span>
+                    </div>
+                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        Sérénité juridique totale
+                    </div>
+                </div>
+                
+                <!-- Ligne 4 -->
+                <div class="grid grid-cols-2 text-center">
+                    <div class="p-5 text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
+                        Charges d'exploitation pures
+                    </div>
+                    <div class="p-5 text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
+                        Récupération via <span class="text-isst-blue underline decoration-isst-yellow ml-1">fonds FDFP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                if (step === 0) {
-                    stepBadge.style.display = "none";
-                    btnMaster.textContent = "Évaluer mon entreprise";
-                    btnMaster.disabled = false;
-                } 
-                else if (step === 1) {
-                    stepBadge.style.display = "block";
-                    stepBadge.textContent = "Étape 1/2";
-                    btnMaster.textContent = "Suivant";
-                    
-                    const companyVal = inputCompany.value.trim();
-                    btnMaster.disabled = companyVal.length === 0;
-                } 
-                else if (step === 2) {
-                    stepBadge.textContent = "Étape 2/2";
-                    const allAnswered = !state.answers.includes(null);
-                    btnMaster.textContent = allAnswered ? "Voir mon diagnostic final" : "Répondez aux 3 questions";
-                    btnMaster.disabled = !allAnswered;
-                } 
-                else if (step === 3) {
-                    stepBadge.textContent = "Verdict final";
-                    btnMaster.innerHTML = "💬 Contacter un expert ISST";
-                    btnMaster.classList.add("btn-whatsapp");
-                    btnMaster.disabled = false;
-                    
-                    document.getElementById("verdict-context").textContent = `${state.companyName} | ${state.sector}`;
-                    
-                    const status = getConformityStatus();
-                    const badge = document.getElementById("risk-badge");
-                    badge.textContent = status.level;
-                    badge.style.color = status.color;
-                    badge.style.borderColor = status.color;
-                    
-                    document.getElementById("verdict-message").textContent = status.message;
-                }
-            }
+    <!-- SOCIAL PROOF (Témoignage) -->
+    <section class="py-20 px-5 bg-white overflow-hidden relative">
+        <div class="max-w-2xl mx-auto text-center relative z-10">
+            <i class="fas fa-quote-left text-isst-yellow text-4xl mb-6 opacity-50"></i>
+            <p class="text-xl font-black italic text-slate-800 mb-8 leading-relaxed">
+                "Je voyais la SST comme une taxe supplémentaire. Après l'intervention d'ISST, nos arrêts maladies ont chuté de 40% et l'engagement des équipes a transformé notre climat social. Notre productivité n'a jamais été aussi haute."
+            </p>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center border-2 border-isst-yellow">
+                    <i class="fas fa-user-tie text-slate-400"></i>
+                </div>
+                <div class="text-left">
+                    <p class="font-black text-sm uppercase">Directeur Général</p>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Secteur Agro-Industriel, CI</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            inputCompany.addEventListener("input", () => {
-                if (step === 1) updateUI();
-            });
+    <!-- APPEL À L'ACTION FINAL -->
+    <section id="diagnostic" class="py-16 px-5 bg-isst-blue text-white rounded-t-[50px] text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl font-black mb-6">Prêt à rentabiliser votre capital humain ?</h2>
+            <p class="text-sm font-bold opacity-70 mb-10 uppercase tracking-widest">30 secondes pour évaluer votre exposition aux risques.</p>
+            
+            <button onclick="window.open('https://wa.me/2250555167477?text=Bonjour%20ISST,%20je%20souhaite%20r%C3%A9server%20mon%20diagnostic%20de%20rentabilit%C3%A9%20gratuit.', '_blank')" class="w-full bg-isst-yellow text-blue-900 font-black py-6 rounded-3xl text-xl shadow-2xl shadow-blue-900 hover:scale-105 transition-transform">
+                MON DIAGNOSTIC DE RENTABILITÉ GRATUIT <i class="fab fa-whatsapp ml-2"></i>
+            </button>
+            
+            <div class="mt-16 grid grid-cols-2 gap-8 text-[10px] font-black opacity-30 text-white uppercase tracking-tighter">
+                <div>© 2026 IVOIRE SANTÉ SÉCURITÉ</div>
+                <div>ANGRÉ, RUE L29, ABIDJAN</div>
+            </div>
+        </div>
+    </section>
 
-            document.querySelectorAll(".btn-toggle").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    const qIndex = e.target.getAttribute("data-q");
-                    const val = e.target.getAttribute("data-val") === "true";
-                    state.answers[qIndex] = val;
-
-                    const group = e.target.parentElement;
-                    group.querySelectorAll(".btn-toggle").forEach(b => {
-                        b.classList.remove("active-yes", "active-no");
-                    });
-
-                    if (val) e.target.classList.add("active-yes");
-                    else e.target.classList.add("active-no");
-
-                    if (step === 2) updateUI();
-                });
-            });
-
-            btnMaster.addEventListener("click", () => {
-                if (step === 1) {
-                    state.companyName = inputCompany.value.trim();
-                    state.sector = document.getElementById("sel-sector").value;
-                    state.workforce = document.getElementById("sel-workforce").value;
-                    step++;
-                    updateUI();
-                } 
-                else if (step < 3) {
-                    step++;
-                    updateUI();
-                } 
-                else if (step === 3) {
-                    const status = getConformityStatus();
-                    // Copywriting formel et très professionnel
-                    const msg = `Bonjour l'équipe ISST,\n\nSuite à la réalisation du diagnostic express de conformité de notre structure, je souhaite solliciter votre expertise pour un accompagnement personnalisé.\n\n📋 *Fiche d'identification :*\n- Entreprise : ${state.companyName}\n- Secteur : ${state.sector}\n- Effectif : ${state.workforce}\n- Bilan de conformité : ${status.level}\n\nDans l'attente de votre retour, merci d'avance.`;
-                    
-                    window.open(`https://wa.me/${ISST_WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-                }
-            });
-
-            btnBack.addEventListener("click", () => {
-                if (step > 0) {
-                    step--;
-                    updateUI();
-                }
-            });
-
-            updateUI();
-        });
+    <!-- Script de Téléchargement Automatique -->
+    <script>
+        function downloadPage() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'isst-landing-v3.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
     </script>
 </body>
 </html>
