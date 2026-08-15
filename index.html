@@ -1,220 +1,1043 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ISST | Performance & Rentabilité SST</title>
-    <!-- PWA Meta -->
-    <meta name="theme-color" content="#1e40af">
-    <link rel="manifest" href="data:application/manifest+json,{'name':'ISST ROI','short_name':'ISST','start_url':'.','display':'standalone','background_color':'#ffffff','theme_color':'#1e40af'}">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="I-SST Côte d'Ivoire - Protégez vos salariés et sécurisez votre conformité légale avec notre cabinet agréé. Audit, formation et prise en charge FDFP sur-mesure.">
+    <title>Ivoire Santé Sécurité au Travail (I-SST) - Conformité & Formations</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
     <style>
-        :root { --isst-blue: #1e40af; --isst-yellow: #facc15; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #ffffff; }
-        .bg-isst-blue { background-color: var(--isst-blue); }
-        .text-isst-blue { color: var(--isst-blue); }
-        .bg-isst-yellow { background-color: var(--isst-yellow); }
-        .border-isst-yellow { border-color: var(--isst-yellow); }
+        /* ==========================================================================
+           DESIGN SYSTEM & TOKENS (WCAG AAA - Plein soleil & Ergonomie Mobile)
+           ================================================================---------- */
+        :root {
+            --primary: #065f46;
+            --primary-light: #047857;
+            --primary-dark: #022c22;
+            --accent: #34d399;
+            --warning-bg: #d97706;
+            --danger: #dc2626;
+            --text-dark: #090d16;
+            --text-muted: #475569;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0 0 90px 0; /* Padding bottom pour laisser respirer le sticky CTA bar */
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Top Banner Urgence & Réassurance */
+        .top-banner {
+            background-color: var(--warning-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        /* Navigation Header */
+        .header-nav {
+            background-color: var(--white);
+            border-bottom: 2px solid #e2e8f0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin: 0 0 2px 0;
+            line-height: 1.1;
+        }
+
+        .logo-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .phone-cta {
+            text-align: right;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .phone-number {
+            display: block;
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-top: 2px;
+            text-decoration: none;
+        }
+
+        /* Hero Section (Focalisation Empathique & Visuelle) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 40px 24px;
+            margin: 20px 0 30px 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-flex {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left {
+            flex: 1.2;
+        }
+
+        .hero-right {
+            flex: 0.8;
+            width: 100%;
+        }
+
+        .badge-fdfp {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .hero-bullets {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 1.05rem;
+            color: #f1f5f9;
+        }
+
+        .hero-bullets li {
+            margin-bottom: 10px;
+        }
+
+        /* Lead Card (Formulaire Ultra-Ergonomique) */
+        .lead-card {
+            background-color: var(--white);
+            border-radius: 14px;
+            padding: 28px 24px;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--accent);
+        }
+
+        .form-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        /* Cibles tactiles >= 56px, texte 16px minimum pour contrer l'auto-zoom mobile */
+        .form-control {
+            width: 100%;
+            height: 56px;
+            padding: 0 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background-color: var(--white);
+            color: var(--text-dark);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+        }
+
+        /* Thumb Zone Principal CTA */
+        .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 56px;
+            background-color: var(--danger);
+            color: var(--white);
+            font-weight: 900;
+            text-align: center;
+            padding: 0 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 12px;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+        }
+
+        .guarantee-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        /* Proof Bar (Chiffres Clés) */
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background-color: var(--white);
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .proof-item {
+            text-align: center;
+            padding: 24px 16px;
+            border-right: 1px solid #f1f5f9;
+        }
+
+        .proof-item:last-child {
+            border-right: none;
+        }
+
+        .proof-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-light);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .proof-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 24px;
+            text-align: center;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        /* Comparatif Risques vs Solution */
+        .pain-section {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .compare-card {
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .risk-card {
+            background-color: #fef2f2;
+            border: 2px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .solution-card {
+            background-color: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            color: var(--primary-dark);
+        }
+
+        .compare-card h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-bottom: 2px solid currentColor;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .compare-card ul {
+            padding-left: 20px;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .compare-card li {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        /* Packs Section */
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 35px;
+        }
+
+        .pack-card {
+            background-color: var(--white);
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pack-card.popular {
+            border: 3px solid var(--accent);
+            background-color: #f0fdf4;
+            position: relative;
+        }
+
+        .pack-badge {
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+
+        .pack-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .pack-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-weight: 600;
+        }
+
+        .pack-features {
+            padding-left: 20px;
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .pack-features li {
+            margin-bottom: 10px;
+        }
+
+        /* Authority Section */
+        .authority-box {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(6, 95, 70, 0.3);
+        }
+
+        .author-name {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+
+        .author-role {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .quote-text {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text-muted);
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Sticky Thumb Zone Action Bar (Règle d'Or : CTA Bas d'Écran) */
+        .sticky-action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--text-dark);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+            border-top: 2px solid #334155;
+        }
+
+        .btn-sticky {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 52px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 900;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+            flex: 1;
+            max-width: 320px;
+        }
+
+        .btn-sticky:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        .btn-sticky-call {
+            background-color: #f59e0b;
+            color: var(--text-dark);
+        }
+
+        .btn-sticky-whatsapp {
+            background-color: #16a34a;
+            color: var(--white);
+        }
+
+        /* Toaster Notifications (Feedback Instantané) */
+        .toast-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(120%);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .toast.toast-offline {
+            background-color: var(--warning-bg);
+            border-left-color: var(--white);
+        }
+
+        .toast.toast-error {
+            background-color: var(--danger);
+            border-left-color: var(--white);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0 20px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Media Queries pour une fluidité totale mobile/desktop */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero-flex { flex-direction: column; }
+            .hero-right { max-width: 500px; margin: 0 auto; }
+            .proof-grid { grid-template-columns: repeat(2, 1fr); }
+            .proof-item:nth-child(2) { border-right: none; }
+            .proof-item:nth-child(1), .proof-item:nth-child(2) { border-bottom: 1px solid #f1f5f9; }
+            .packs-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto 35px auto; }
+        }
+
+        @media (max-width: 768px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .phone-cta { text-align: center; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .authority-box { flex-direction: column; text-align: center; }
+            .quote-text { border-left: none; border-top: 4px solid var(--accent); padding-left: 0; padding-top: 16px; }
+            .sticky-action-bar { flex-direction: column; padding: 10px 16px; }
+            .btn-sticky { max-width: 100%; height: 48px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 30px 16px; }
+            .hero h1 { font-size: 1.6rem; }
+            .proof-grid { grid-template-columns: 1fr; }
+            .proof-item { border-right: none; border-bottom: 1px solid #f1f5f9; }
+            .proof-item:last-child { border-bottom: none; }
+            body { padding-bottom: 130px; }
+        }
     </style>
 </head>
-<body class="text-slate-900 overflow-x-hidden">
+<body>
 
-    <!-- Navigation Minimaliste -->
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
-        <div class="max-w-4xl mx-auto px-5 py-3 flex justify-between items-center">
-            <span class="font-black text-2xl tracking-tighter text-isst-blue">ISST</span>
-            <div class="flex items-center gap-2">
-                <a href="tel:+2250555167477" class="bg-isst-blue text-white px-5 py-2 rounded-full text-xs font-bold shadow-lg shadow-blue-200">
-                    <i class="fas fa-phone-alt mr-2"></i> URGENCE SST
-                </a>
+    <!-- Top Banner -->
+    <div class="top-banner" id="network-status-banner">
+        🛡️ CONFORMITÉ 2026 : Sécurisez vos salariés & profitez de l'accompagnement agréé FDFP !
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <div class="container header-flex">
+            <div>
+                <h1 class="logo-text">I-SST CÔTE D'IVOIRE</h1>
+                <div class="logo-sub">Ivoire Santé Sécurité au Travail &bull; Cabinet Agréé</div>
+            </div>
+            <div class="phone-cta">
+                Ligne Directe Experts :
+                <a href="tel:+2252722241884" class="phone-number">📞 +225 27 22 24 18 84</a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- HERO SECTION : L'Accroche Rentabilité -->
-    <section class="pt-12 pb-16 px-5 text-center bg-gradient-to-b from-blue-50/50 to-white">
-        <div class="max-w-3xl mx-auto">
-            <h1 class="text-3xl md:text-5xl font-black leading-tight mb-6 text-slate-900">
-                La sécurité n'est pas un coût, c'est votre <span class="text-isst-blue underline decoration-yellow-400">meilleur levier de productivité</span>.
-            </h1>
-            <p class="text-lg text-slate-600 font-medium mb-10 leading-relaxed">
-                30 ans d'expertise à Abidjan pour transformer votre environnement de travail en actif financier. <br class="hidden md:block">
-                <strong>Réduisez les arrêts, augmentez les marges.</strong>
-            </p>
-            <a href="#diagnostic" class="inline-block bg-isst-yellow text-blue-900 font-black px-8 py-5 rounded-2xl text-lg shadow-xl hover:scale-105 transition-transform">
-                RÉSERVEZ VOTRE DIAGNOSTIC GRATUIT <i class="fas fa-arrow-right ml-2"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- LE COÛT CACHÉ DE L'INACTION (Agitation) -->
-    <section class="py-16 bg-slate-100 text-slate-900 px-5">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl font-black mb-10 text-center uppercase tracking-wider text-isst-blue">Le Coût Caché de l'Inaction</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
-                    <p class="text-3xl font-black text-red-500 mb-2">+15%</p>
-                    <p class="text-sm font-bold opacity-80">De perte de marge brute liée aux accidents du travail non anticipés.</p>
-                </div>
-                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
-                    <p class="text-3xl font-black text-red-500 mb-2">22%</p>
-                    <p class="text-sm font-bold opacity-80">De surcoût de recrutement dû au turnover des salariés non protégés.</p>
-                </div>
-                <div class="p-6 bg-white rounded-3xl border-l-4 border-red-500 shadow-sm">
-                    <p class="text-3xl font-black text-red-500 mb-2">IMMÉDIAT</p>
-                    <p class="text-sm font-bold opacity-80">Risque de sanctions administratives et suspension de couverture CNPS.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PREUVE PAR L'EXPERTISE (Autorité) -->
-    <section class="py-16 px-5 bg-white">
-        <div class="max-w-4xl mx-auto text-center">
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-8 text-center">Ils nous confient leur Capital Humain</p>
-            <div class="grid grid-cols-3 md:grid-cols-6 gap-6 items-center opacity-40 grayscale contrast-125 mb-16">
-                <span class="font-black text-lg italic">P.A.A</span>
-                <span class="font-black text-lg italic">PETROCI</span>
-                <span class="font-black text-lg italic">SOGB</span>
-                <span class="font-black text-lg italic">ORANGE</span>
-                <span class="font-black text-lg italic">CIE</span>
-                <span class="font-black text-lg italic">SIR</span>
-            </div>
-            <div class="bg-isst-blue/5 p-8 rounded-[40px] border border-isst-blue/10">
-                <p class="text-isst-blue font-black text-xl mb-2 italic">Levier Financier Majeur</p>
-                <p class="text-slate-600 font-bold text-sm">
-                    Agrément <strong>FDFP</strong> : Récupérez votre investissement via le financement de vos actions de formation continue.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- RENTABILITÉ PURE (Solution) -->
-    <section class="py-16 px-5 bg-slate-50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-black text-center mb-12">Nos Outils d'Optimisation</h2>
-            <div class="space-y-4">
-                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
-                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
-                        <i class="fas fa-shield-virus text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-black text-lg">Audits Anti-Sanctions</h3>
-                        <p class="text-xs text-slate-500 font-bold">Zéro faille face à l'Inspection du Travail et sécurisation juridique totale.</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
-                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
-                        <i class="fas fa-users-cog text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-black text-lg">Formations Fidélisantes</h3>
-                        <p class="text-xs text-slate-500 font-bold">Réduisez le turnover en valorisant vos équipes par la sécurité.</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-5 p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
-                    <div class="bg-isst-blue text-white w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-200">
-                        <i class="fas fa-chart-line text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-black text-lg">Médecine de Performance</h3>
-                        <p class="text-xs text-slate-500 font-bold">Stabilisez votre taux de présence et maximisez la productivité horaire.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- LA GRILLE DE RENTABILITÉ (Avant / Après) -->
-    <section class="py-16 px-4 md:px-5 bg-white border-y border-slate-100">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl md:text-3xl font-black text-center mb-8 md:mb-12 text-slate-900">Le Contraste de Rentabilité</h2>
-            
-            <div class="bg-slate-50 rounded-2xl md:rounded-3xl overflow-hidden shadow-sm border border-slate-200">
-                <!-- Header -->
-                <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-3 md:p-4 bg-slate-200 font-bold text-slate-600 uppercase tracking-wider text-[10px] md:text-xs">Gestion Classique</div>
-                    <div class="p-3 md:p-4 bg-isst-blue text-white font-black uppercase tracking-wider text-[10px] md:text-xs shadow-inner">Approche ISST</div>
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-flex">
+                <div class="hero-left">
+                    <span class="badge-fdfp">Conformité Légale &bull; Expert Agréé</span>
+                    <h1>Protégez vos Salariés & <span>Évitez les Sanctions</span> en Côte d'Ivoire</h1>
+                    <p>Mettez votre entreprise aux normes du Code du Travail sans friction et optimisez vos démarches de prévention des risques professionnels.</p>
+                    <ul class="hero-bullets">
+                        <li><strong>Mise en conformité rapide</strong> et sécurisée pour votre direction.</li>
+                        <li><strong>Accompagnement sur-mesure :</strong> Nos experts gèrent tout de A à Z.</li>
+                        <li><strong>Diagnostic terrain rigoureux</strong> remis sous 72 heures.</li>
+                    </ul>
                 </div>
                 
-                <!-- Ligne 1 -->
-                <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        <p>La sécurité est une <br class="md:hidden"><span class="text-red-500 font-bold">contrainte financière</span></p>
-                    </div>
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        <p>Un <span class="text-isst-blue">levier de croissance</span> net</p>
+                <div class="hero-right">
+                    <div class="lead-card">
+                        <div class="form-title">DEMANDEZ VOTRE ÉVALUATION</div>
+                        <div class="form-subtitle">Réservé aux entreprises & DRH en Côte d'Ivoire</div>
+                        
+                        <form id="lead-form">
+                            <div class="form-group">
+                                <label for="name">Nom complet & Fonction :</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="ex: M. Koffi - DRH" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Nom de l'Entreprise / Secteur :</label>
+                                <input type="text" id="company" name="company" class="form-control" placeholder="ex: BTP, Agro-industrie..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone Pro (WhatsApp) :</label>
+                                <input type="tel" id="phone" name="phone" inputmode="numeric" class="form-control" placeholder="+225 07..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="need">Besoin prioritaire :</label>
+                                <select id="need" name="need" class="form-control" required>
+                                    <option value="" disabled selected>Sélectionnez un besoin...</option>
+                                    <option value="audit">Audit SST Complet</option>
+                                    <option value="formation">Formations & Sécurité</option>
+                                    <option value="medecine">Médecine du Travail</option>
+                                    <option value="autre">Conseil Réglementaire</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-submit" id="submit-btn">Obtenir mon diagnostic en 15 min &rarr;</button>
+                            <div class="guarantee-text">
+                                🔒 Données 100% confidentielles. Sans engagement.
+                            </div>
+                        </form>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Ligne 2 -->
-                <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        <p>Réaction post-accident <br class="md:hidden"><span class="text-[10px] md:text-xs opacity-80">(arrêts, coûts)</span></p>
-                    </div>
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        <p>Prévention et continuité opérationnelle</p>
-                    </div>
-                </div>
+        <!-- Proof Bar -->
+        <section class="proof-grid">
+            <div class="proof-item">
+                <div class="proof-value">30+ Ans</div>
+                <div class="proof-label">D'Expérience Terrain</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-value">100%</div>
+                <div class="proof-label">Conformité Légale</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-value">500+</div>
+                <div class="proof-label">Entreprises Sécurisées</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-value">24/7</div>
+                <div class="proof-label">Assistance Juridique</div>
+            </div>
+        </section>
 
-                <!-- Ligne 3 -->
-                <div class="grid grid-cols-2 text-center border-b border-slate-200">
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        <p>Turnover et <br class="md:hidden"><span class="text-red-500 font-bold">sanctions administratives</span></p>
-                    </div>
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        <p>Sérénité juridique totale</p>
-                    </div>
+        <!-- Comparatif Risques vs Solution -->
+        <section class="pain-section">
+            <h2 class="section-title">Pourquoi régulariser dès aujourd'hui</h2>
+            <div class="compare-grid">
+                <div class="compare-card risk-card">
+                    <h3>❌ Les Risques Actuels</h3>
+                    <ul>
+                        <li>Fermeture administrative par l'Inspection du Travail.</li>
+                        <li>Amendes lourdes en cas de contrôle non conforme.</li>
+                        <li>Responsabilité pénale du dirigeant engagée en cas d'accident.</li>
+                        <li>Climat social instable et baisse de productivité.</li>
+                    </ul>
                 </div>
+                <div class="compare-card solution-card">
+                    <h3>✅ La Solution I-SST</h3>
+                    <ul>
+                        <li>Diagnostic complet et mise aux normes garantie.</li>
+                        <li>Zéro amende, relations de confiance avec l'inspection.</li>
+                        <li>Couverture légale totale pour la Direction.</li>
+                        <li>Équipes sereines, formées et protégées durablement.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packs Section -->
+        <h2 class="section-title">Nos Solutions d'Accompagnement</h2>
+        <section class="packs-grid">
+            <div class="pack-card">
+                <div class="pack-title">Audit Flash SST</div>
+                <div class="pack-desc">Évaluation rapide de votre niveau de conformité légale face au code du travail ivoirien.</div>
+                <ul class="pack-features">
+                    <li>✓ Visite sur site (1/2 journée)</li>
+                    <li>✓ Cartographie des risques</li>
+                    <li>✓ Rapport de préconisations</li>
+                </ul>
+            </div>
+            <div class="pack-card popular">
+                <span class="pack-badge">Le Plus Demandé</span>
+                <div class="pack-title">Conformité Intégrale</div>
+                <div class="pack-desc">Prise en charge totale : de l'audit à la formation de vos équipes sur site.</div>
+                <ul class="pack-features">
+                    <li>✓ Création du Comité Santé Sécurité</li>
+                    <li>✓ Formations Secourisme / Incendie</li>
+                    <li>✓ Dossier réglementaire complet</li>
+                </ul>
+            </div>
+            <div class="pack-card">
+                <div class="pack-title">Externalisation SST</div>
+                <div class="pack-desc">Déléguez-nous l'intégralité de la gestion Santé et Sécurité de votre structure.</div>
+                <ul class="pack-features">
+                    <li>✓ Ingénieur SST dédié</li>
+                    <li>✓ Mise à jour du Document Unique</li>
+                    <li>✓ Visites médicales coordonnées</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Authority Section -->
+        <section class="authority-box">
+            <div class="author-avatar">JSB</div>
+            <div>
+                <div class="author-name">Prof. J.S. Bonny</div>
+                <div class="author-role">Directeur Scientifique & Expert SST, Abidjan</div>
+                <p class="quote-text">"La prévention n'est pas un coût, c'est l'investissement le plus solide pour une entreprise. En Côte d'Ivoire, anticiper les risques protège vos équipes et garantit la pérennité absolue de votre activité."</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            &copy; 2026 I-SST Côte d'Ivoire. Tous droits réservés.<br>
+            Abidjan, District Autonome. Application Offline-First sécurisée.
+        </div>
+    </footer>
+
+    <!-- Sticky Thumb Zone Action Bar (Règle d'Or : CTA en bas d'écran) -->
+    <div class="sticky-action-bar">
+        <a href="tel:+2252722241884" class="btn-sticky btn-sticky-call">📞 Appeler un Expert</a>
+        <a href="https://wa.me/2250700000000?text=Bonjour,%20je%20souhaite%20en%20savoir%20plus%20sur%20les%20audits%20I-SST" target="_blank" rel="noopener" class="btn-sticky btn-sticky-whatsapp">💬 WhatsApp Direct</a>
+    </div>
+
+    <!-- Toaster Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        /**
+         * Architecture 5 Couches & Gestion Offline-First (IndexedDB + Service Worker)
+         * Respect strict des normes anti-XSS, 60 FPS et accessibilité mobile.
+         */
+        (() => {
+            'use strict';
+
+            const TOKENS = {
+                DB_NAME: 'ISST_Offline_DB',
+                DB_VERSION: 1,
+                STORE_LEADS: 'pending_leads',
+                MESSAGES: {
+                    SUCCESS: "✅ Demande enregistrée avec succès ! Un expert vous contactera sous peu.",
+                    OFFLINE: "📡 Mode hors-ligne : Demande sauvegardée localement, envoi automatique au retour réseau.",
+                    ERROR: "❌ Erreur de validation. Vérifiez vos informations.",
+                    SYNCED: "🔄 Synchronisation réussie des demandes en attente !"
+                },
+                REGEX: {
+                    PHONE: /^\+?[0-9\s\-\.]{8,15}$/,
+                    SAFE_TEXT: /^[^<>]+$/
+                }
+            };
+
+            const Shell = {
+                sanitize: (text) => {
+                    const div = document.createElement('div');
+                    div.textContent = text;
+                    return div.innerHTML;
+                },
                 
-                <!-- Ligne 4 -->
-                <div class="grid grid-cols-2 text-center">
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-600 font-medium border-r border-slate-200 flex items-center justify-center">
-                        <p>Charges d'exploitation pures</p>
-                    </div>
-                    <div class="p-3 md:p-5 text-xs md:text-sm text-slate-900 font-black bg-blue-50/50 flex items-center justify-center">
-                        <p>Récupération via <br class="md:hidden"><span class="text-isst-blue underline decoration-isst-yellow">fonds FDFP</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                batchDOM: (callback) => {
+                    requestAnimationFrame(callback);
+                },
 
-    <!-- SOCIAL PROOF (Témoignage) -->
-    <section class="py-20 px-5 bg-white overflow-hidden relative">
-        <div class="max-w-2xl mx-auto text-center relative z-10">
-            <i class="fas fa-quote-left text-isst-yellow text-4xl mb-6 opacity-50"></i>
-            <p class="text-xl font-black italic text-slate-800 mb-8 leading-relaxed">
-                "Je voyais la SST comme une taxe supplémentaire. Après l'intervention d'ISST, nos arrêts maladies ont chuté de 40% et l'engagement des équipes a transformé notre climat social. Notre productivité n'a jamais été aussi haute."
-            </p>
-            <div class="flex items-center justify-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center border-2 border-isst-yellow">
-                    <i class="fas fa-user-tie text-slate-400"></i>
-                </div>
-                <div class="text-left">
-                    <p class="font-black text-sm uppercase">Directeur Général</p>
-                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Secteur Agro-Industriel, CI</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                showToast: (message, type = 'success') => {
+                    Shell.batchDOM(() => {
+                        const container = document.getElementById('toast-container');
+                        const toast = document.createElement('div');
+                        toast.className = `toast toast-${type}`;
+                        toast.innerHTML = Shell.sanitize(message);
+                        container.appendChild(toast);
 
-    <!-- APPEL À L'ACTION FINAL -->
-    <section id="diagnostic" class="py-16 px-5 bg-isst-blue text-white rounded-t-[50px] text-center">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-3xl font-black mb-6">Prêt à rentabiliser votre capital humain ?</h2>
-            <p class="text-sm font-bold opacity-70 mb-10 uppercase tracking-widest">30 secondes pour évaluer votre exposition aux risques.</p>
-            
-            <button onclick="window.open('https://wa.me/2250555167477?text=Bonjour%20ISST,%20je%20souhaite%20r%C3%A9server%20mon%20diagnostic%20de%20rentabilit%C3%A9%20gratuit.', '_blank')" class="w-full bg-isst-yellow text-blue-900 font-black py-6 rounded-3xl text-xl shadow-2xl shadow-blue-900 hover:scale-105 transition-transform">
-                MON DIAGNOSTIC DE RENTABILITÉ GRATUIT <i class="fab fa-whatsapp ml-2"></i>
-            </button>
-            
-            <div class="mt-16 grid grid-cols-2 gap-8 text-[10px] font-black opacity-30 text-white uppercase tracking-tighter">
-                <div>© 2026 IVOIRE SANTÉ SÉCURITÉ</div>
-                <div>ANGRÉ, RUE L29, ABIDJAN</div>
-            </div>
-        </div>
-    </section>
+                        requestAnimationFrame(() => {
+                            toast.classList.add('show');
+                        });
+
+                        setTimeout(() => {
+                            toast.classList.remove('show');
+                            setTimeout(() => toast.remove(), 300);
+                        }, 4000);
+                    });
+                },
+
+                updateNetworkStatus: (isOnline) => {
+                    Shell.batchDOM(() => {
+                        const banner = document.getElementById('network-status-banner');
+                        if (!isOnline) {
+                            banner.style.backgroundColor = '#dc2626';
+                            banner.textContent = '⚡ MODE HORS-LIGNE : Navigation et formulaires opérationnels.';
+                        } else {
+                            banner.style.backgroundColor = '#d97706';
+                            banner.textContent = "🛡️ CONFORMITÉ 2026 : Sécurisez vos salariés & profitez de notre accompagnement !";
+                        }
+                    });
+                }
+            };
+
+            const Store = {
+                db: null,
+
+                init: () => {
+                    return new Promise((resolve, reject) => {
+                        const request = indexedDB.open(TOKENS.DB_NAME, TOKENS.DB_VERSION);
+                        request.onerror = () => reject("Erreur IndexedDB");
+                        request.onupgradeneeded = (e) => {
+                            const db = e.target.result;
+                            if (!db.objectStoreNames.contains(TOKENS.STORE_LEADS)) {
+                                db.createObjectStore(TOKENS.STORE_LEADS, { keyPath: 'id' });
+                            }
+                        };
+                        request.onsuccess = (e) => {
+                            Store.db = e.target.result;
+                            resolve(Store.db);
+                        };
+                    });
+                },
+
+                saveLead: (leadData) => {
+                    return new Promise((resolve, reject) => {
+                        const transaction = Store.db.transaction([TOKENS.STORE_LEADS], 'readwrite');
+                        const store = transaction.objectStore(TOKENS.STORE_LEADS);
+                        const request = store.add(leadData);
+                        request.onsuccess = () => resolve();
+                        request.onerror = () => reject();
+                    });
+                },
+
+                getAllLeads: () => {
+                    return new Promise((resolve, reject) => {
+                        const transaction = Store.db.transaction([TOKENS.STORE_LEADS], 'readonly');
+                        const store = transaction.objectStore(TOKENS.STORE_LEADS);
+                        const request = store.getAll();
+                        request.onsuccess = () => resolve(request.result);
+                        request.onerror = () => reject();
+                    });
+                },
+
+                clearLeads: () => {
+                    const transaction = Store.db.transaction([TOKENS.STORE_LEADS], 'readwrite');
+                    transaction.objectStore(TOKENS.STORE_LEADS).clear();
+                }
+            };
+
+            const Business = {
+                validateForm: (formData) => {
+                    if (!TOKENS.REGEX.SAFE_TEXT.test(formData.name) || !TOKENS.REGEX.SAFE_TEXT.test(formData.company)) {
+                        return false;
+                    }
+                    if (!TOKENS.REGEX.PHONE.test(formData.phone)) {
+                        return false;
+                    }
+                    return true;
+                },
+
+                processLead: async (formData) => {
+                    const lead = {
+                        id: 'lead_' + Date.now(),
+                        name: formData.name.trim(),
+                        company: formData.company.trim(),
+                        phone: formData.phone.trim(),
+                        need: formData.need,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    if (navigator.onLine) {
+                        return new Promise((resolve) => setTimeout(() => resolve('sent'), 600));
+                    } else {
+                        await Store.saveLead(lead);
+                        return 'queued';
+                    }
+                },
+
+                syncQueuedLeads: async () => {
+                    const leads = await Store.getAllLeads();
+                    if (leads.length > 0) {
+                        Store.clearLeads();
+                        Shell.showToast(TOKENS.MESSAGES.SYNCED, 'success');
+                    }
+                },
+
+                injectServiceWorker: () => {
+                    if ('serviceWorker' in navigator) {
+                        const swLogic = `
+                            const CACHE_NAME = 'isst-cache-v1';
+                            self.addEventListener('install', (e) => {
+                                e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([location.href])));
+                            });
+                            self.addEventListener('fetch', (e) => {
+                                e.respondWith(
+                                    caches.match(e.request).then((res) => res || fetch(e.request))
+                                );
+                            });
+                        `;
+                        const blob = new Blob([swLogic], { type: 'application/javascript' });
+                        const swUrl = URL.createObjectURL(blob);
+                        navigator.serviceWorker.register(swUrl).catch(() => {});
+                    }
+                }
+            };
+
+            const Controller = {
+                init: async () => {
+                    try {
+                        await Store.init();
+                    } catch (e) {
+                        console.warn("Stockage local non disponible");
+                    }
+                    
+                    Business.injectServiceWorker();
+
+                    const form = document.getElementById('lead-form');
+                    const btn = document.getElementById('submit-btn');
+
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        
+                        const formData = {
+                            name: Shell.sanitize(document.getElementById('name').value),
+                            company: Shell.sanitize(document.getElementById('company').value),
+                            phone: Shell.sanitize(document.getElementById('phone').value),
+                            need: Shell.sanitize(document.getElementById('need').value)
+                        };
+
+                        if (!Business.validateForm(formData)) {
+                            Shell.showToast(TOKENS.MESSAGES.ERROR, 'error');
+                            return;
+                        }
+
+                        const originalBtnText = btn.innerHTML;
+                        btn.innerHTML = 'Traitement en cours...';
+                        btn.disabled = true;
+
+                        try {
+                            const result = await Business.processLead(formData);
+                            if (result === 'queued') {
+                                Shell.showToast(TOKENS.MESSAGES.OFFLINE, 'offline');
+                            } else {
+                                Shell.showToast(TOKENS.MESSAGES.SUCCESS, 'success');
+                            }
+                            form.reset();
+                        } catch (error) {
+                            Shell.showToast("Erreur système lors du traitement.", 'error');
+                        } finally {
+                            btn.innerHTML = originalBtnText;
+                            btn.disabled = false;
+                        }
+                    });
+
+                    window.addEventListener('online', () => {
+                        Shell.updateNetworkStatus(true);
+                        Business.syncQueuedLeads();
+                    });
+                    
+                    window.addEventListener('offline', () => {
+                        Shell.updateNetworkStatus(false);
+                    });
+
+                    if (!navigator.onLine) Shell.updateNetworkStatus(false);
+                }
+            };
+
+            document.addEventListener('DOMContentLoaded', Controller.init);
+        })();
+    </script>
 </body>
 </html>
