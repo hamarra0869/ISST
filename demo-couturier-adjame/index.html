@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couture Sika · Sur mesure à Adjamé</title>
+<meta name="description" content="Choisis ta tenue, ton tissu, ta date. Commande sur WhatsApp en 10 secondes.">
+<meta name="theme-color" content="#F7F0E3">
+<style>
+:root{
+  --bg:#F7F0E3; --card:#FFFBF3; --ink:#1B1410; --mute:#7A6A5C; --line:#E6DAC4;
+  --wax:#C2301B; --gold:#E3A72F; --wa:#1FA855; --wa-d:#168a45;
+  --serif: ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.35;padding-bottom:104px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;display:inline-block;background:conic-gradient(var(--wax) 0 25%,var(--gold) 0 50%,var(--ink) 0 75%,#F4EAD2 0)}
+.where{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(38px,9vw,64px);line-height:.98;margin:10px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--wax)}
+
+.grid{display:grid;gap:18px}
+@media(min-width:860px){
+  .grid{grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .preview{position:sticky;top:16px}
+  body{padding-bottom:40px}
+  .bar{display:none!important}
+  .desk-cta{display:flex!important}
+}
+
+/* preview */
+.preview{position:relative;border-radius:28px;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 0%, var(--tint,#F3D9B8) 0%, #F9EFDD 70%);
+  aspect-ratio:1/1.08;transition:background .5s}
+.preview svg.main{position:absolute;inset:6% 12% 16%;width:76%;height:78%;filter:drop-shadow(0 18px 22px rgba(27,20,16,.22));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.preview svg.main.pop{transform:scale(1.045) rotate(-1deg)}
+.tag{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tag .price{font-family:var(--serif);font-weight:800;font-size:clamp(34px,8vw,48px);line-height:1;letter-spacing:-.02em;background:var(--ink);color:#FFF6E4;padding:10px 14px 9px;border-radius:16px}
+.tag .price small{font-family:var(--sans);font-size:13px;font-weight:600;opacity:.7;margin-left:4px;letter-spacing:0}
+.tag .ready{background:#FFFBF3;border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.2;text-align:right;box-shadow:0 2px 0 var(--line)}
+.tag .ready b{display:block;font-size:15px}
+.stamp{position:absolute;top:14px;right:14px;background:var(--wax);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;transform:rotate(4deg)}
+
+/* steps */
+.step{margin:0 0 22px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;color:var(--mute);font-weight:700}
+.step h2 span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;letter-spacing:0}
+.row{display:grid;gap:10px}
+.models{grid-template-columns:repeat(4,1fr)}
+.fabrics{grid-template-columns:repeat(5,1fr)}
+.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 6px 9px;text-align:center;transition:border-color .15s, transform .15s, box-shadow .15s}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.opt[aria-pressed="true"]::after{content:"✓";position:absolute;top:-9px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--wax);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.opt svg{display:block;margin:0 auto 4px}
+.opt .n{font-weight:700;font-size:13px}
+.opt .p{font-size:11.5px;color:var(--mute);margin-top:1px}
+.models .opt svg{width:44px;height:56px}
+.fabrics .opt{padding:7px 4px 8px}
+.fabrics .opt svg{width:100%;height:auto;aspect-ratio:1;border-radius:12px}
+.fabrics .n{font-size:11.5px;line-height:1.1}
+.big{padding:14px 12px;text-align:left}
+.big .n{font-size:15px}
+.big .p{font-size:12.5px;color:var(--mute);margin-top:3px}
+.big .d{font-weight:700;color:var(--ink)}
+
+/* info */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 22px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;font-weight:600;line-height:1.2}
+.trust b{display:block;font-size:20px;margin-bottom:2px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pay span{background:var(--ink);color:#FFF6E4;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px}
+.pay span:nth-child(1){background:#1CA7EC}
+.pay span:nth-child(2){background:#FF7900}
+.pay span:nth-child(3){background:#F2B600;color:#1B1410}
+
+.photos{display:none;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 22px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.photos.on{display:grid}
+
+.place{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:#FFF6E4;border-radius:20px;padding:16px 16px;margin:0 0 20px}
+.place b{font-family:var(--serif);font-size:20px;display:block}
+.place small{opacity:.75;font-size:13px}
+.place a{background:#FFF6E4;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:11px 14px;border-radius:12px;white-space:nowrap}
+
+footer{font-size:11.5px;color:var(--mute);text-align:center;padding:4px 0 20px}
+
+/* CTA */
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 18px;box-shadow:0 5px 0 var(--wa-d);transition:transform .1s, box-shadow .1s}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--wa-d)}
+.cta svg{width:24px;height:24px;flex:none}
+.desk-cta{display:none;margin:0 0 22px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(247,240,227,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .t{flex:none;line-height:1.1}
+.bar .t b{display:block;font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:-.01em}
+.bar .t small{font-size:11.5px;color:var(--mute)}
+.bar .cta{flex:1;padding:14px 12px;font-size:16.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Défs SVG : tissus et silhouettes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="fab-own" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="14" height="14" fill="#F1E8D6"/><rect width="14" height="2" fill="#D3C3A3"/>
+    </pattern>
+    <pattern id="fab-waxrouge" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect width="44" height="44" fill="#C2301B"/>
+      <circle cx="22" cy="22" r="17" fill="#F2B32A"/><circle cx="22" cy="22" r="12" fill="#1B1410"/>
+      <circle cx="22" cy="22" r="7" fill="#C2301B"/><circle cx="22" cy="22" r="2.6" fill="#F6E7C8"/>
+      <circle cx="0" cy="0" r="5" fill="#F6E7C8"/><circle cx="44" cy="0" r="5" fill="#F6E7C8"/>
+      <circle cx="0" cy="44" r="5" fill="#F6E7C8"/><circle cx="44" cy="44" r="5" fill="#F6E7C8"/>
+    </pattern>
+    <pattern id="fab-waxindigo" width="38" height="38" patternUnits="userSpaceOnUse">
+      <rect width="38" height="38" fill="#1D3B8B"/>
+      <ellipse cx="19" cy="19" rx="5" ry="14" fill="#F4EAD2" transform="rotate(45 19 19)"/>
+      <ellipse cx="19" cy="19" rx="3" ry="9" fill="#E3A72F" transform="rotate(-45 19 19)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#F4EAD2"/><circle cx="38" cy="0" r="3.5" fill="#F4EAD2"/>
+      <circle cx="0" cy="38" r="3.5" fill="#F4EAD2"/><circle cx="38" cy="38" r="3.5" fill="#F4EAD2"/>
+    </pattern>
+    <pattern id="fab-bazin" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#F6F1E6"/>
+      <path d="M15 2 L28 15 L15 28 L2 15 Z" fill="none" stroke="#D9C9A0" stroke-width="1.2"/>
+      <circle cx="15" cy="15" r="2.4" fill="#C9A24A"/>
+    </pattern>
+    <pattern id="fab-tisse" width="52" height="52" patternUnits="userSpaceOnUse">
+      <rect width="52" height="52" fill="#1F7A3D"/>
+      <rect y="0" width="52" height="9" fill="#E3A72F"/><rect y="9" width="52" height="4" fill="#1B1410"/>
+      <rect y="26" width="52" height="9" fill="#C2301B"/><rect y="35" width="52" height="4" fill="#E3A72F"/>
+      <path d="M0 20 l6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 4 -3" fill="none" stroke="#F6E7C8" stroke-width="2"/>
+    </pattern>
+
+    <symbol id="g-robe" viewBox="0 0 200 260">
+      <path d="M78 18 Q100 42 122 18 L150 32 L162 62 L142 72 L138 100 L176 246 Q100 262 24 246 L62 100 L58 72 L38 62 L50 32 Z"/>
+      <path d="M78 18 Q100 42 122 18 M62 100 Q100 112 138 100" fill="none" stroke-opacity=".55"/>
+    </symbol>
+    <symbol id="g-ensemble" viewBox="0 0 200 260">
+      <path d="M78 18 Q100 38 122 18 L150 32 L158 66 L140 72 L146 112 Q100 122 54 112 L60 72 L42 66 L50 32 Z"/>
+      <path d="M58 124 Q100 134 142 124 L172 246 Q100 262 28 246 Z"/>
+      <path d="M78 18 Q100 38 122 18 M100 136 L100 254" fill="none" stroke-opacity=".55"/>
+    </symbol>
+    <symbol id="g-chemise" viewBox="0 0 200 260">
+      <path d="M72 16 L100 40 L128 16 L160 30 L184 104 L154 112 L152 244 L48 244 L46 112 L16 104 L40 30 Z"/>
+      <path d="M72 16 L100 40 L128 16 M100 40 L100 244" fill="none" stroke-opacity=".55"/>
+      <g fill="none" stroke-opacity=".55"><circle cx="100" cy="72" r="2.5"/><circle cx="100" cy="112" r="2.5"/><circle cx="100" cy="152" r="2.5"/><circle cx="100" cy="192" r="2.5"/></g>
+    </symbol>
+    <symbol id="g-boubou" viewBox="0 0 200 260">
+      <path d="M78 16 Q100 36 122 16 L194 62 L194 120 L158 110 L166 252 L34 252 L42 110 L6 120 L6 62 Z"/>
+      <path d="M78 16 Q100 36 122 16 M66 40 Q100 72 134 40 M100 66 L100 112" fill="none" stroke-opacity=".55"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i><span id="brand">Couture Sika</span></div>
+    <div class="where">Adjamé · Abidjan</div>
+  </header>
+
+  <h1>Choisis.<br><em>On coud.</em></h1>
+
+  <div class="grid">
+    <!-- Aperçu -->
+    <div class="preview" id="preview">
+      <div class="stamp">Sur mesure</div>
+      <svg class="main" id="main" viewBox="0 0 200 260" role="img" aria-label="Aperçu de la tenue">
+        <use id="garment" href="#g-robe" fill="url(#fab-waxrouge)" stroke="#1B1410" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <div class="tag">
+        <div class="price"><span id="price">0</span><small>FCFA</small></div>
+        <div class="ready">Prête le<b id="ready">—</b></div>
+      </div>
+    </div>
+
+    <!-- Choix -->
+    <div>
+      <section class="step">
+        <h2><span>1</span>Modèle</h2>
+        <div class="row models" id="models"></div>
+      </section>
+      <section class="step">
+        <h2><span>2</span>Tissu</h2>
+        <div class="row fabrics" id="fabrics"></div>
+      </section>
+      <section class="step">
+        <h2><span>3</span>Délai</h2>
+        <div class="row two" id="delays"></div>
+      </section>
+      <section class="step">
+        <h2><span>4</span>Mesures</h2>
+        <div class="row two" id="measures"></div>
+      </section>
+
+      <div class="desk-cta"><a class="cta" data-wa href="#"><svg><use href="#wa"/></svg>Commander sur WhatsApp</a></div>
+
+      <div class="photos" id="photos"></div>
+
+      <div class="trust">
+        <div><b>🧵</b>Retouche gratuite 7 jours</div>
+        <div><b>50 %</b>Acompte, solde à la livraison</div>
+        <div><b>🛵</b>Livraison Abidjan</div>
+      </div>
+      <div class="pay"><span>Wave</span><span>Orange Money</span><span>MTN MoMo</span><span>Espèces</span></div>
+
+      <div class="place">
+        <div><b>Adjamé</b><small id="hours">Lun–Sam · 8h–19h</small></div>
+        <a href="https://maps.google.com/?q=Adjam%C3%A9+Abidjan+couturier" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+      <footer>Démo de site · textes, prix et numéro à remplacer</footer>
+    </div>
+  </div>
+</div>
+
+<!-- Barre fixe mobile -->
+<div class="bar">
+  <div class="in">
+    <div class="t"><b id="barPrice">0 F</b><small id="barReady">—</small></div>
+    <a class="cta" data-wa href="#"><svg><use href="#wa"/></svg>Commander</a>
+  </div>
+</div>
+
+<script>
+/* ===== À MODIFIER PAR LE COUTURIER ===== */
+const CONFIG = {
+  NAME: "Couture Sika",
+  WA: "2250700000000",            // numéro WhatsApp, format international sans +
+  EXPRESS_FEE: 5000,
+  DAYS_NORMAL: 7,                 // jours ouvrables (lundi–samedi)
+  DAYS_EXPRESS: 3,
+  PHOTOS: [],                     // ex: ["photos/robe1.jpg","photos/boubou2.jpg", ...]
+  MODELS: [
+    {id:"robe",     name:"Robe",     price:15000, tint:"#F3D2B0"},
+    {id:"ensemble", name:"Ensemble", price:20000, tint:"#E9D9B5"},
+    {id:"chemise",  name:"Chemise",  price:12000, tint:"#D5E3D0"},
+    {id:"boubou",   name:"Boubou",   price:22000, tint:"#F0CFC3"}
+  ],
+  FABRICS: [
+    {id:"own",       name:"Mon tissu",   price:0,     label:"Tissu apporté par le client"},
+    {id:"waxrouge",  name:"Wax soleil",  price:10000, label:"Wax soleil (rouge)"},
+    {id:"waxindigo", name:"Wax indigo",  price:10000, label:"Wax indigo (bleu)"},
+    {id:"bazin",     name:"Bazin riche", price:18000, label:"Bazin riche (blanc brodé)"},
+    {id:"tisse",     name:"Pagne tissé", price:14000, label:"Pagne tissé (vert/or)"}
+  ]
+};
+/* ======================================= */
+
+const fmt = n => n.toLocaleString("fr-FR").replace(/[  ]/g," ");
+const $ = s => document.querySelector(s);
+const state = {model:"robe", fabric:"waxrouge", express:false, measure:"atelier"};
+
+function addWorkDays(d, n){
+  const r = new Date(d);
+  while(n>0){ r.setDate(r.getDate()+1); if(r.getDay()!==0) n--; }   // pas de dimanche
+  return r;
+}
+const dateFR = d => { const t=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(d); return t.charAt(0).toUpperCase()+t.slice(1); };
+const readyDate = express => addWorkDays(new Date(), express?CONFIG.DAYS_EXPRESS:CONFIG.DAYS_NORMAL);
+
+function mk(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstChild; }
+
+function build(){
+  $("#brand").textContent = CONFIG.NAME;
+  document.title = CONFIG.NAME+" · Sur mesure à Adjamé";
+
+  const M=$("#models");
+  CONFIG.MODELS.forEach(m=>{
+    const b=mk(`<button class="opt" data-k="model" data-v="${m.id}" aria-pressed="false">
+      <svg viewBox="0 0 200 260"><use href="#g-${m.id}" fill="#1B1410" fill-opacity=".1" stroke="#1B1410" stroke-width="7" stroke-linejoin="round"/></svg>
+      <div class="n">${m.name}</div><div class="p">${fmt(m.price)}</div></button>`);
+    M.appendChild(b);
+  });
+
+  const F=$("#fabrics");
+  CONFIG.FABRICS.forEach(f=>{
+    const b=mk(`<button class="opt" data-k="fabric" data-v="${f.id}" aria-pressed="false">
+      <svg viewBox="0 0 48 48"><rect width="48" height="48" fill="url(#fab-${f.id})"/></svg>
+      <div class="n">${f.name}</div><div class="p">${f.price?("+"+fmt(f.price)):"0"}</div></button>`);
+    F.appendChild(b);
+  });
+
+  const D=$("#delays");
+  D.appendChild(mk(`<button class="opt big" data-k="express" data-v="0" aria-pressed="false">
+      <div class="n">Normal</div><div class="p"><span class="d" id="dN"></span><br>Inclus</div></button>`));
+  D.appendChild(mk(`<button class="opt big" data-k="express" data-v="1" aria-pressed="false">
+      <div class="n">⚡ Express</div><div class="p"><span class="d" id="dE"></span><br>+${fmt(CONFIG.EXPRESS_FEE)}</div></button>`));
+  $("#dN").textContent = dateFR(readyDate(false));
+  $("#dE").textContent = dateFR(readyDate(true));
+
+  const S=$("#measures");
+  S.appendChild(mk(`<button class="opt big" data-k="measure" data-v="atelier" aria-pressed="false">
+      <div class="n">📏 Je passe à l'atelier</div><div class="p">Prise de mesures sur place</div></button>`));
+  S.appendChild(mk(`<button class="opt big" data-k="measure" data-v="whatsapp" aria-pressed="false">
+      <div class="n">📲 J'envoie mes mesures</div><div class="p">Par WhatsApp, on te guide</div></button>`));
+
+  if(CONFIG.PHOTOS.length){
+    const P=$("#photos"); P.classList.add("on");
+    CONFIG.PHOTOS.slice(0,6).forEach(src=>{const i=new Image(); i.src=src; i.loading="lazy"; i.alt="Réalisation de l'atelier"; P.appendChild(i);});
+  }
+
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".opt"); if(!b) return;
+    const k=b.dataset.k, v=b.dataset.v;
+    if(k==="express") state.express = v==="1"; else state[k]=v;
+    render(true);
+  });
+}
+
+let shown = 0, raf;
+function countTo(el, target, suffix){
+  cancelAnimationFrame(raf);
+  const from=shown, t0=performance.now(), dur=380;
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+    shown=Math.round(from+(target-from)*e);
+    el.forEach(x=>x.el.textContent = fmt(shown)+x.suf);
+    if(p<1) raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+
+function compute(){
+  const m=CONFIG.MODELS.find(x=>x.id===state.model);
+  const f=CONFIG.FABRICS.find(x=>x.id===state.fabric);
+  const total = m.price + f.price + (state.express?CONFIG.EXPRESS_FEE:0);
+  return {m,f,total, date: readyDate(state.express)};
+}
+
+function render(animate){
+  const {m,f,total,date} = compute();
+
+  document.querySelectorAll(".opt").forEach(b=>{
+    const k=b.dataset.k, v=b.dataset.v;
+    const on = k==="express" ? (state.express===(v==="1")) : state[k]===v;
+    b.setAttribute("aria-pressed", on);
+  });
+
+  const g=$("#garment");
+  g.setAttribute("href","#g-"+m.id);
+  g.setAttribute("fill","url(#fab-"+f.id+")");
+  $("#preview").style.setProperty("--tint", m.tint);
+  if(animate){ const s=$("#main"); s.classList.add("pop"); setTimeout(()=>s.classList.remove("pop"),180); }
+
+  countTo([{el:$("#price"),suf:""},{el:$("#barPrice"),suf:" F"}], total);
+  const d = dateFR(date);
+  $("#ready").textContent = d;
+  $("#barReady").textContent = "Prête le "+d.toLowerCase();
+
+  const msg =
+`Bonjour ${CONFIG.NAME} 👋
+Je veux commander :
+• Modèle : ${m.name}
+• Tissu : ${f.label}
+• Délai : ${state.express?"Express":"Normal"} (prête le ${d.toLowerCase()})
+• Mesures : ${state.measure==="atelier"?"je passe à l'atelier":"j'envoie mes mesures ici"}
+Total : ${fmt(total)} FCFA
+Mon quartier : `;
+  const url = "https://wa.me/"+CONFIG.WA+"?text="+encodeURIComponent(msg);
+  document.querySelectorAll("[data-wa]").forEach(a=>{a.href=url; a.target="_blank"; a.rel="noopener";});
+}
+
+build();
+render(false);
+</script>
+</body>
+</html>
