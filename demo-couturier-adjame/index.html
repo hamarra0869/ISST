@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couture Sika, sur mesure à Adjamé</title>
+<meta name="description" content="Choisis ton modèle et ton tissu, vois la date de retrait, envoie ta commande sur WhatsApp.">
+<meta name="theme-color" content="#FFC72C">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fonts/caveat.woff2") format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --mat:#0E3B32;          /* tapis de coupe */
+  --tape:#FFC72C;         /* mètre ruban */
+  --ink:#111310;
+  --chalk:#EEF2EB;        /* craie */
+  --paper:#F8F7F2;        /* fiche */
+  --blue:#1E3FBF;         /* stylo bille */
+  --wa:#25D366;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  margin:0;color:var(--chalk);font-family:var(--sans);font-size:16px;line-height:1.4;
+  background-color:var(--mat);
+  background-image:
+    linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  padding-bottom:110px;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+
+/* ---------- mètre ruban (en-tête) ---------- */
+.tape{
+  position:sticky;top:0;z-index:30;height:54px;background:var(--tape);color:var(--ink);
+  box-shadow:0 3px 0 rgba(0,0,0,.28);overflow:hidden;
+}
+.tape .top{position:absolute;inset:0 0 auto 0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.tape .brand{font-weight:900;font-stretch:125%;font-size:17px;letter-spacing:-.01em}
+.tape .loc{font-weight:700;font-size:13px;font-stretch:90%}
+.scale{position:absolute;left:0;right:0;bottom:0;height:22px;
+  background:
+    repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 40px) bottom/100% 15px no-repeat,
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px) bottom/100% 8px no-repeat}
+.scale span{position:absolute;bottom:13px;font-size:10px;font-weight:800;font-stretch:75%;transform:translateX(3px)}
+.pin{position:absolute;bottom:0;left:0;width:0;height:100%;pointer-events:none;will-change:transform}
+.pin::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:#C62828}
+.pin::after{content:"";position:absolute;left:-6px;top:0;border:6px solid transparent;border-top:8px solid #C62828;border-bottom:0}
+
+/* ---------- mise en page ---------- */
+.layout{max-width:1120px;margin:0 auto;padding:22px 18px 0}
+@media(min-width:920px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:56px;align-items:start;padding-top:34px}
+  .left{position:sticky;top:76px}
+  h1{font-size:clamp(30px,3.4vw,44px)}
+  .stage svg{max-height:max(360px,calc(100vh - 400px))}
+  body{padding-bottom:40px}
+}
+
+h1{
+  margin:0 0 4px;font-weight:900;font-stretch:112%;
+  font-size:clamp(30px,8.6vw,54px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;
+}
+h2{margin:0 0 14px;font-weight:850;font-stretch:112%;font-size:22px;letter-spacing:-.015em;line-height:1.1}
+
+/* ---------- vêtement à plat ---------- */
+.stage{position:relative;margin:0 -4px}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+#garment.drop{animation:drop .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.dim path{fill:none;stroke:var(--chalk);stroke-width:2.4;stroke-linecap:round}
+.dim .halo{stroke:rgba(0,0,0,.55);stroke-width:5.6}
+.dim .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:chalk .7s .12s ease-out forwards}
+@keyframes chalk{to{stroke-dashoffset:0}}
+.dim text{font-family:var(--hand);font-weight:600;font-size:19px;fill:var(--chalk);paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:4.5px;stroke-linejoin:round;opacity:0;animation:fade .4s .55s forwards}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- étapes ---------- */
+.step{margin:0 0 38px}
+
+/* étiquettes cartonnées = modèles */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:8px}
+.tag{
+  position:relative;border:0;padding:20px 4px 10px;text-align:center;color:var(--ink);
+  background:var(--paper);
+  clip-path:polygon(16% 0,84% 0,100% 12%,100% 100%,0 100%,0 12%);
+  transform:rotate(var(--r,0deg));transition:transform .22s cubic-bezier(.3,1.5,.5,1),background .15s;
+}
+.tag:nth-child(1){--r:-2.2deg}.tag:nth-child(2){--r:1.4deg}.tag:nth-child(3){--r:-1deg}.tag:nth-child(4){--r:2deg}
+.tag::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--mat);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.tag svg{display:block;width:46px;height:54px;margin:2px auto 6px}
+.tag .n{display:block;font-weight:850;font-stretch:112%;font-size:14px;letter-spacing:-.01em}
+.tag .p{display:block;font-weight:800;font-stretch:70%;font-size:19px;line-height:1.1;margin-top:1px}
+.tag[aria-pressed="true"]{background:var(--tape);transform:translateY(-6px) rotate(0)}
+.tag:active{transform:scale(.96)}
+
+/* échantillons = tissus */
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:6px}
+.sw{position:relative;border:0;background:none;padding:0;text-align:center;color:var(--chalk)}
+.sw svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transform:rotate(var(--r,0deg));transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.sw:nth-child(odd){--r:-2deg}.sw:nth-child(even){--r:1.6deg}
+.sw .n{display:block;margin-top:7px;font-weight:700;font-size:12.5px;line-height:1.1}
+.sw .p{display:block;font-family:var(--hand);font-weight:600;font-size:17px;line-height:1;margin-top:2px;opacity:.9}
+.sw::before{content:"";position:absolute;left:50%;top:-6px;width:30px;height:13px;margin-left:-15px;background:rgba(255,199,44,.92);transform:rotate(-4deg) scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1);z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sw[aria-pressed="true"] svg{transform:scale(1.1) rotate(0)}
+.sw[aria-pressed="true"]::before{transform:rotate(-4deg) scale(1)}
+.sw[aria-pressed="true"] .n{font-weight:900}
+
+/* choix en bandes de mètre */
+.bands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.band{
+  position:relative;text-align:left;border:2px dashed rgba(238,242,235,.55);background:transparent;border-radius:3px;
+  padding:13px 12px 16px;transition:background .15s,color .15s,border-color .15s;
+}
+.band b{display:block;font-weight:850;font-stretch:112%;font-size:16px;letter-spacing:-.01em;line-height:1.15}
+.band .d{display:block;margin-top:4px;font-size:14px;font-weight:600}
+.band .x{display:block;margin-top:1px;font-family:var(--hand);font-weight:600;font-size:18px;line-height:1.1;opacity:.9}
+.band[aria-pressed="true"]{background:var(--tape);color:var(--ink);border:2px solid var(--tape)}
+.band[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 8px)}
+.band:active{transform:scale(.985)}
+
+/* ---------- fiche de commande ---------- */
+.ticket{
+  position:relative;margin:6px 0 34px;padding:30px 20px 22px;color:var(--ink);background:var(--paper);
+  transform:rotate(-.6deg);box-shadow:0 14px 28px rgba(0,0,0,.38);
+}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:8px;
+  background:radial-gradient(circle at 8px 0,var(--mat) 5px,transparent 5.5px) 0 0/16px 8px repeat-x}
+.ticket::before{top:0}
+.ticket::after{bottom:0;transform:scaleY(-1)}
+.t-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.t-head b{font-weight:900;font-stretch:125%;font-size:17px;letter-spacing:-.01em}
+.t-head span{font-size:13px;font-weight:600}
+.t-row{display:flex;align-items:flex-end;gap:10px;min-height:44px;border-bottom:1.5px dotted rgba(17,19,16,.55);padding:4px 0}
+.t-row label,.t-row .k{flex:none;width:80px;font-size:13px;font-weight:700;font-stretch:90%;padding-bottom:4px}
+.t-row .v,.t-row input{
+  flex:1;min-width:0;font-family:var(--hand);font-weight:600;font-size:25px;line-height:1.05;color:var(--blue);
+  background:none;border:0;padding:0 0 2px;border-radius:0;
+}
+.t-row input::placeholder{color:rgba(30,63,191,.35)}
+.t-row input:focus{outline:0;background:linear-gradient(transparent 80%,rgba(255,199,44,.55) 80%)}
+.t-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:12px}
+.t-total .big{white-space:nowrap;font-weight:900;font-stretch:62%;font-size:64px;line-height:.86;letter-spacing:-.01em}
+.t-total .big small{font-size:20px;font-stretch:90%;font-weight:800;margin-left:4px;letter-spacing:0}
+.t-total .big em{display:block;font-style:normal;font-size:13px;font-stretch:100%;font-weight:700;margin-bottom:8px;letter-spacing:0}
+.stamp{flex:none;border:3px solid #C62828;color:#C62828;border-radius:10px;padding:6px 10px 5px;text-align:center;transform:rotate(-7deg);font-weight:900;font-stretch:80%;line-height:1;opacity:.92;mix-blend-mode:multiply}
+.stamp small{display:block;font-size:12px;font-weight:800;letter-spacing:.02em}
+.stamp b{display:block;font-size:25px;margin-top:2px}
+.fine{margin:16px 0;padding:0;list-style:none;font-size:13.5px;line-height:1.55;font-weight:500}
+.fine li::before{content:"✓ ";font-weight:900}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:var(--wa);color:var(--ink);border:0;border-radius:6px;text-decoration:none;
+  font-weight:900;font-stretch:112%;font-size:18px;letter-spacing:-.01em;padding:17px 14px;
+  box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s;
+}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cta svg{width:26px;height:26px;flex:none}
+
+/* ---------- réalisations (si PHOTOS rempli) ---------- */
+.shots{display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 38px}
+.shots.on{display:grid}
+.shots figure{margin:0;position:relative;background:var(--paper);padding:5px 5px 14px;transform:rotate(var(--r,0deg));box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.shots figure:nth-child(1){--r:-2deg}.shots figure:nth-child(2){--r:1.5deg}.shots figure:nth-child(3){--r:-1deg}
+.shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+
+/* ---------- atelier ---------- */
+.shop{position:relative;background:var(--tape);color:var(--ink);padding:20px 18px 34px;margin:0 -18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.shop b{display:block;font-weight:900;font-stretch:112%;font-size:20px;letter-spacing:-.015em;line-height:1.1}
+.shop span{font-size:14px;font-weight:600}
+.shop a{flex:none;background:var(--ink);color:var(--tape);text-decoration:none;font-weight:800;font-stretch:105%;padding:12px 16px;border-radius:5px}
+.shop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 8px)}
+.note{font-size:12px;opacity:.7;text-align:center;padding:14px 0 6px}
+@media(min-width:920px){.shop{margin:0;border-radius:3px}}
+
+/* ---------- barre fixe ---------- */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);border-top:3px solid var(--tape);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .28s ease;
+}
+.bar.hide{transform:translateY(110%)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar .t{flex:none;line-height:1}
+.bar .t b{display:block;font-weight:900;font-stretch:62%;font-size:34px;letter-spacing:-.005em;color:var(--tape)}
+.bar .t small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.85}
+.bar .cta{flex:1;padding:14px 10px;font-size:16.5px;box-shadow:0 4px 0 #0b7a37}
+.bar .cta:active{box-shadow:0 1px 0 #0b7a37}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dim .draw{stroke-dashoffset:0}.dim text{opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- tissus -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="fab-own" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="16" height="16" fill="#E9E2D0"/><rect width="16" height="2.2" fill="#BFB294"/>
+    </pattern>
+    <pattern id="fab-waxrouge" width="46" height="46" patternUnits="userSpaceOnUse">
+      <rect width="46" height="46" fill="#C42B16"/>
+      <circle cx="23" cy="23" r="18" fill="#F4B52B"/><circle cx="23" cy="23" r="13" fill="#141210"/>
+      <circle cx="23" cy="23" r="8" fill="#C42B16"/><circle cx="23" cy="23" r="3" fill="#F7E8C6"/>
+      <circle cx="0" cy="0" r="6" fill="#F7E8C6"/><circle cx="46" cy="0" r="6" fill="#F7E8C6"/>
+      <circle cx="0" cy="46" r="6" fill="#F7E8C6"/><circle cx="46" cy="46" r="6" fill="#F7E8C6"/>
+    </pattern>
+    <pattern id="fab-waxindigo" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#1B3A8E"/>
+      <ellipse cx="20" cy="20" rx="5.5" ry="15" fill="#F5EBD3" transform="rotate(45 20 20)"/>
+      <ellipse cx="20" cy="20" rx="3" ry="9.5" fill="#F0A92B" transform="rotate(-45 20 20)"/>
+      <circle cx="0" cy="0" r="4" fill="#F5EBD3"/><circle cx="40" cy="0" r="4" fill="#F5EBD3"/>
+      <circle cx="0" cy="40" r="4" fill="#F5EBD3"/><circle cx="40" cy="40" r="4" fill="#F5EBD3"/>
+    </pattern>
+    <pattern id="fab-bazin" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#F4F0E6"/>
+      <path d="M15 2 L28 15 L15 28 L2 15 Z" fill="none" stroke="#D3C196" stroke-width="1.3"/>
+      <circle cx="15" cy="15" r="2.5" fill="#BE9638"/>
+    </pattern>
+    <pattern id="fab-tisse" width="54" height="54" patternUnits="userSpaceOnUse">
+      <rect width="54" height="54" fill="#1E7A3C"/>
+      <rect width="54" height="10" fill="#F0A92B"/><rect y="10" width="54" height="4" fill="#141210"/>
+      <rect y="27" width="54" height="10" fill="#C42B16"/><rect y="37" width="54" height="4" fill="#F0A92B"/>
+      <path d="M0 21 l6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4" fill="none" stroke="#F7E8C6" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="tape">
+  <div class="top"><span class="brand" id="brand">Couture Sika</span><span class="loc">Adjamé, Abidjan</span></div>
+  <div class="scale" id="scale"><div class="pin" id="pin"></div></div>
+</header>
+
+<div class="layout">
+  <div class="left">
+    <h1 id="h1">Ta tenue sur mesure, prête le mardi 8 décembre.</h1>
+    <div class="stage">
+      <svg id="stage" viewBox="-14 -10 344 400" role="img" aria-label="Vêtement posé sur la table de coupe"></svg>
+    </div>
+  </div>
+
+  <div class="right">
+    <section class="step">
+      <h2>Quel modèle&nbsp;?</h2>
+      <div class="tags" id="models"></div>
+    </section>
+
+    <section class="step">
+      <h2>Quel tissu&nbsp;?</h2>
+      <div class="swatches" id="fabrics"></div>
+    </section>
+
+    <section class="step">
+      <h2>Pour quand&nbsp;?</h2>
+      <div class="bands" id="delays"></div>
+    </section>
+
+    <section class="step">
+      <h2>Tes mesures&nbsp;?</h2>
+      <div class="bands" id="measures"></div>
+    </section>
+
+    <section class="shots" id="shots" aria-label="Réalisations"></section>
+
+    <section class="ticket" id="ticket" aria-label="Fiche de commande">
+      <div class="t-head"><b id="tBrand">Couture Sika</b><span id="tDate"></span></div>
+      <div class="t-row"><label for="fName">Prénom</label><input id="fName" autocomplete="given-name" placeholder="ton prénom" maxlength="30"></div>
+      <div class="t-row"><label for="fQuartier">Quartier</label><input id="fQuartier" autocomplete="off" placeholder="ex. Cocody, Yopougon" maxlength="40"></div>
+      <div class="t-row"><span class="k">Modèle</span><span class="v" id="vModel"></span></div>
+      <div class="t-row"><span class="k">Tissu</span><span class="v" id="vFabric"></span></div>
+      <div class="t-row"><span class="k">Retrait</span><span class="v" id="vReady"></span></div>
+      <div class="t-total">
+        <div class="big"><em>Total</em><span id="tPrice">0</span><small>FCFA</small></div>
+        <div class="stamp"><small>Acompte</small><b id="tDeposit">0</b></div>
+      </div>
+      <ul class="fine">
+        <li>Solde à la livraison</li>
+        <li>Wave, Orange Money, MTN MoMo ou espèces</li>
+        <li>Retouche gratuite pendant 7 jours</li>
+      </ul>
+      <a class="cta" data-wa href="#"><svg><use href="#wa"/></svg>Envoyer ma commande</a>
+    </section>
+
+    <section class="shop">
+      <div><b>Atelier à Adjamé</b><span id="hours">Du lundi au samedi, de 8h à 19h</span></div>
+      <a href="https://maps.google.com/?q=Adjam%C3%A9+Abidjan+couturier" target="_blank" rel="noopener">Itinéraire</a>
+    </section>
+    <p class="note">Démo de site : nom, prix, numéro et horaires sont à remplacer.</p>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="t"><b id="barPrice">0 F</b><small id="barReady">—</small></div>
+    <a class="cta" data-wa href="#"><svg><use href="#wa"/></svg>Commander</a>
+  </div>
+</div>
+
+<script>
+/* ===== À MODIFIER PAR LE COUTURIER ===== */
+const CONFIG = {
+  NAME: "Couture Sika",
+  WA: "2250700000000",            // numéro WhatsApp, format international sans +
+  EXPRESS_FEE: 5000,
+  DEPOSIT: 0.5,                   // acompte
+  DAYS_NORMAL: 7,                 // jours ouvrables (lundi au samedi)
+  DAYS_EXPRESS: 3,
+  HOURS: "Du lundi au samedi, de 8h à 19h",
+  PHOTOS: [],                     // ex: ["photos/robe1.jpg","photos/boubou2.jpg","photos/chemise3.jpg"]
+  MODELS: [
+    {id:"robe",     name:"Robe",     price:15000},
+    {id:"ensemble", name:"Ensemble", price:20000},
+    {id:"chemise",  name:"Chemise",  price:12000},
+    {id:"boubou",   name:"Boubou",   price:22000}
+  ],
+  FABRICS: [
+    {id:"own",       name:"Mon tissu",   price:0,     label:"Tissu apporté par le client"},
+    {id:"waxrouge",  name:"Wax soleil",  price:10000, label:"Wax soleil (rouge)"},
+    {id:"waxindigo", name:"Wax indigo",  price:10000, label:"Wax indigo (bleu)"},
+    {id:"bazin",     name:"Bazin riche", price:18000, label:"Bazin riche (blanc brodé)"},
+    {id:"tisse",     name:"Pagne tissé", price:14000, label:"Pagne tissé (vert et or)"}
+  ]
+};
+/* ======================================= */
+
+/* ---- vêtements à plat (coordonnées 0-300 x 0-380) ---- */
+const GARMENTS = {
+  robe:{
+    bodies:["M118 22 Q150 58 182 22 L214 34 L258 86 L232 108 L204 92 L194 178 L262 360 Q150 378 38 360 L106 178 L96 92 L68 108 L42 86 L86 34 Z"],
+    seams:["M106 178 Q150 190 194 178","M132 100 L138 176","M168 100 L162 176"],
+    extra:"",
+    dims:[{t:"h",y:100,x1:96,x2:204,l:"poitrine … cm"},{t:"h",y:178,x1:106,x2:194,l:"taille … cm"},{t:"v",x:298,y1:22,y2:362,l:"longueur … cm"}]
+  },
+  ensemble:{
+    bodies:["M120 20 Q150 50 180 20 L212 30 L252 74 L230 96 L204 82 L200 150 Q150 162 100 150 L96 82 L70 96 L48 74 L88 30 Z",
+            "M104 174 Q150 184 196 174 L252 360 Q150 378 48 360 Z"],
+    seams:["M172 184 Q150 262 112 366","M120 20 Q150 50 180 20"],
+    extra:"",
+    dims:[{t:"h",y:88,x1:96,x2:204,l:"poitrine … cm"},{t:"h",y:174,x1:104,x2:196,l:"taille … cm"},{t:"v",x:292,y1:174,y2:360,l:"jupe … cm"}]
+  },
+  chemise:{
+    bodies:["M104 24 L150 50 L196 24 L232 38 L286 220 L252 238 L214 130 L212 352 L88 352 L86 130 L48 238 L14 220 L68 38 Z",
+            "M96 20 L150 64 L204 20 L190 8 Q150 20 110 8 Z"],
+    seams:["M150 64 L150 352","M168 112 h30 v34 l-15 8 l-15 -8 z","M86 130 L90 70","M214 130 L210 70"],
+    extra:'<g fill="#141210" stroke="#F4F0E6" stroke-width="1.6"><circle cx="150" cy="96" r="4"/><circle cx="150" cy="148" r="4"/><circle cx="150" cy="200" r="4"/><circle cx="150" cy="252" r="4"/><circle cx="150" cy="304" r="4"/></g>',
+    dims:[{t:"h",y:196,x1:87,x2:213,l:"poitrine … cm"},{t:"h",y:34,x1:68,x2:232,l:"épaules … cm"},{t:"v",x:308,y1:24,y2:352,l:"longueur … cm"}]
+  },
+  boubou:{
+    bodies:["M104 18 Q150 50 196 18 L296 74 Q306 124 284 172 L230 142 L242 366 L58 366 L70 142 L16 172 Q-6 124 4 74 Z"],
+    seams:["M70 142 Q150 152 230 142"],
+    extra:'<path d="M112 38 Q150 76 188 38 L178 118 Q150 128 122 118 Z" fill="none" stroke="#FFC72C" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M150 76 L150 118" stroke="#FFC72C" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>',
+    dims:[{t:"h",y:104,x1:6,x2:294,l:"largeur … cm"},{t:"h",y:250,x1:62,x2:238,l:"ampleur … cm"},{t:"v",x:318,y1:18,y2:366,l:"longueur … cm"}]
+  }
+};
+
+const fmt = n => n.toLocaleString("fr-FR").replace(/[  ]/g," ");
+const $ = s => document.querySelector(s);
+const state = {model:"robe", fabric:"waxrouge", express:false, measure:"atelier"};
+
+function addWorkDays(d,n){const r=new Date(d);while(n>0){r.setDate(r.getDate()+1);if(r.getDay()!==0)n--;}return r;}
+function dateFR(d){const t=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(d);return t.charAt(0).toUpperCase()+t.slice(1);}
+const low = s => s.charAt(0).toLowerCase()+s.slice(1);
+const readyDate = x => addWorkDays(new Date(), x?CONFIG.DAYS_EXPRESS:CONFIG.DAYS_NORMAL);
+function el(html){const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild;}
+
+/* bord cranté (ciseaux) pour les échantillons */
+function zig(s=64,n=8,t=3.4){
+  const p=[],st=s/n;
+  for(let i=0;i<=n;i++)p.push([i*st,i%2?t:0]);
+  for(let i=1;i<=n;i++)p.push([s-(i%2?t:0),i*st]);
+  for(let i=1;i<=n;i++)p.push([s-i*st,s-(i%2?t:0)]);
+  for(let i=1;i<n;i++)p.push([i%2?t:0,s-i*st]);
+  return "M"+p.map(q=>q.join(" ")).join("L")+"Z";
+}
+
+/* ---- construction ---- */
+function build(){
+  $("#brand").textContent=CONFIG.NAME; $("#tBrand").textContent=CONFIG.NAME;
+  $("#hours").textContent=CONFIG.HOURS;
+  document.title=CONFIG.NAME+", sur mesure à Adjamé";
+  $("#tDate").textContent=new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+
+  /* mètre ruban */
+  const sc=$("#scale"); const w=Math.max(screen.width||0,innerWidth,1400);
+  for(let x=40,i=1;x<w;x+=40,i++){const s=document.createElement("span");s.style.left=x+"px";s.textContent=i*5;sc.appendChild(s);}
+
+  /* étiquettes */
+  const M=$("#models");
+  CONFIG.MODELS.forEach(m=>{
+    const g=GARMENTS[m.id];
+    M.appendChild(el(`<button class="tag" data-k="model" data-v="${m.id}" aria-pressed="false">
+      <svg viewBox="-14 -10 344 400" aria-hidden="true"><g fill="none" stroke="#111310" stroke-width="10" stroke-linejoin="round">${g.bodies.map(d=>`<path d="${d}"/>`).join("")}</g></svg>
+      <span class="n">${m.name}</span><span class="p">${fmt(m.price)}</span></button>`));
+  });
+
+  /* échantillons */
+  const F=$("#fabrics");
+  CONFIG.FABRICS.forEach(f=>{
+    F.appendChild(el(`<button class="sw" data-k="fabric" data-v="${f.id}" aria-pressed="false">
+      <svg viewBox="-3 -3 70 70" aria-hidden="true"><path d="${zig()}" fill="url(#fab-${f.id})" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg>
+      <span class="n">${f.name}</span><span class="p">${f.price?"+"+fmt(f.price):"0"}</span></button>`));
+  });
+
+  /* délais */
+  const D=$("#delays");
+  D.appendChild(el(`<button class="band" data-k="express" data-v="0" aria-pressed="false"><b>Normal</b><span class="d" id="dN"></span><span class="x">inclus</span></button>`));
+  D.appendChild(el(`<button class="band" data-k="express" data-v="1" aria-pressed="false"><b>Express</b><span class="d" id="dE"></span><span class="x">+${fmt(CONFIG.EXPRESS_FEE)} F</span></button>`));
+  $("#dN").textContent=dateFR(readyDate(false)); $("#dE").textContent=dateFR(readyDate(true));
+
+  /* mesures */
+  const S=$("#measures");
+  S.appendChild(el(`<button class="band" data-k="measure" data-v="atelier" aria-pressed="false"><b>Je passe à l'atelier</b><span class="d">On te mesure sur place</span></button>`));
+  S.appendChild(el(`<button class="band" data-k="measure" data-v="whatsapp" aria-pressed="false"><b>J'envoie mes mesures</b><span class="d">On te guide sur WhatsApp</span></button>`));
+
+  /* photos */
+  if(CONFIG.PHOTOS.length){
+    const P=$("#shots");P.classList.add("on");
+    CONFIG.PHOTOS.slice(0,3).forEach(src=>{const f=document.createElement("figure");const i=new Image();i.src=src;i.loading="lazy";i.alt="Réalisation de l'atelier";f.appendChild(i);P.appendChild(f);});
+  }
+
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-k]"); if(!b) return;
+    const k=b.dataset.k,v=b.dataset.v;
+    if(k==="express")state.express=v==="1";else state[k]=v;
+    render(k==="model");
+  });
+  ["#fName","#fQuartier"].forEach(s=>$(s).addEventListener("input",()=>render(false,true)));
+
+  /* repère du mètre = progression du défilement */
+  const pin=$("#pin");
+  const mv=()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;pin.style.transform=`translateX(${Math.round(p*(innerWidth-2))}px)`;};
+  addEventListener("scroll",mv,{passive:true});addEventListener("resize",mv);mv();
+
+  /* la barre se cache quand la fiche est visible */
+  const bar=$("#bar");
+  new IntersectionObserver(es=>{es.forEach(e=>bar.classList.toggle("hide",e.isIntersecting));},{threshold:.35}).observe($("#ticket"));
+}
+
+/* ---- dessin du vêtement ---- */
+function drawGarment(animate){
+  const g=GARMENTS[state.model], stage=$("#stage");
+  const cx=150,cy=190;
+  const paths=g.bodies.map(d=>`<path d="${d}"/>`).join("");
+  let h=`<g id="garment"${animate?' class="drop"':""}>`;
+  h+=`<g filter="url(#soft)" opacity=".5" transform="translate(8 12)" fill="#000">${paths}</g>`;
+  h+=`<g fill="url(#fab-${state.fabric})" stroke="rgba(0,0,0,.45)" stroke-width="1.3" stroke-linejoin="round">${paths}</g>`;
+  h+=`<g fill="url(#shade)" stroke="none">${paths}</g>`;
+  h+=`<g fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${g.seams.map(d=>`<path d="${d}"/>`).join("")}</g>`;
+  h+=`<g transform="translate(${cx} ${cy}) scale(.955) translate(${-cx} ${-cy})" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round">${g.bodies.map(d=>`<path vector-effect="non-scaling-stroke" d="${d}"/>`).join("")}</g>`;
+  h+=g.extra;
+  h+=`</g><g class="dim">`;
+  g.dims.forEach(d=>{
+    let line,t1,t2,tx,ty,rot="";
+    if(d.t==="h"){line=`M${d.x1} ${d.y} L${d.x2} ${d.y}`;t1=`M${d.x1} ${d.y-7} L${d.x1} ${d.y+7}`;t2=`M${d.x2} ${d.y-7} L${d.x2} ${d.y+7}`;tx=(d.x1+d.x2)/2;ty=d.y-8;}
+    else{line=`M${d.x} ${d.y1} L${d.x} ${d.y2}`;t1=`M${d.x-7} ${d.y1} L${d.x+7} ${d.y1}`;t2=`M${d.x-7} ${d.y2} L${d.x+7} ${d.y2}`;tx=d.x-9;ty=(d.y1+d.y2)/2;rot=` transform="rotate(-90 ${tx} ${ty})"`;}
+    const P=cls=>`<path class="${cls}" pathLength="1" d="${line}"/><path class="${cls}" pathLength="1" d="${t1}"/><path class="${cls}" pathLength="1" d="${t2}"/>`;
+    h+=`<g>${P("halo")}${P("draw")}<text x="${tx}" y="${ty}" text-anchor="middle"${rot}>${d.l}</text></g>`;
+  });
+  h+=`</g>`;
+  stage.innerHTML=h;
+}
+
+let shown=0,raf;
+function countTo(target){
+  cancelAnimationFrame(raf);
+  const from=shown,t0=performance.now(),dur=420;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);shown=Math.round(from+(target-from)*e);
+    $("#tPrice").textContent=fmt(shown);$("#barPrice").textContent=fmt(shown)+" F";
+    if(p<1)raf=requestAnimationFrame(step);};
+  raf=requestAnimationFrame(step);
+}
+
+function compute(){
+  const m=CONFIG.MODELS.find(x=>x.id===state.model),f=CONFIG.FABRICS.find(x=>x.id===state.fabric);
+  return {m,f,total:m.price+f.price+(state.express?CONFIG.EXPRESS_FEE:0),date:readyDate(state.express)};
+}
+
+let lastKey="";
+function render(modelChanged,textOnly){
+  const {m,f,total,date}=compute(), d=dateFR(date);
+
+  document.querySelectorAll("[data-k]").forEach(b=>{
+    const k=b.dataset.k,v=b.dataset.v;
+    b.setAttribute("aria-pressed",k==="express"?(state.express===(v==="1")):state[k]===v);
+  });
+
+  const key=state.model+"|"+state.fabric;
+  if(!textOnly && key!==lastKey){drawGarment(modelChanged||lastKey==="");lastKey=key;}
+
+  $("#h1").textContent="Ta tenue sur mesure, prête le "+low(d)+".";
+  $("#vModel").textContent=m.name; $("#vFabric").textContent=f.name; $("#vReady").textContent=d;
+  $("#tDeposit").textContent=fmt(Math.round(total*CONFIG.DEPOSIT/500)*500)+" F";
+  $("#barReady").textContent="Prête le "+low(d);
+  if(!textOnly)countTo(total);
+
+  const name=$("#fName").value.trim(), q=$("#fQuartier").value.trim();
+  const msg=
+`Bonjour ${CONFIG.NAME} 👋${name?"\nC'est "+name+".":""}
+Je veux commander :
+• Modèle : ${m.name}
+• Tissu : ${f.label}
+• Retrait : ${low(d)}${state.express?" (express)":""}
+• Mesures : ${state.measure==="atelier"?"je passe à l'atelier":"j'envoie mes mesures ici"}
+Total : ${fmt(total)} FCFA
+Mon quartier : ${q}`;
+  const url="https://wa.me/"+CONFIG.WA+"?text="+encodeURIComponent(msg);
+  document.querySelectorAll("[data-wa]").forEach(a=>{a.href=url;a.target="_blank";a.rel="noopener";});
+}
+
+build();
+render(false);
+</script>
+</body>
+</html>
